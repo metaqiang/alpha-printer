@@ -1,0 +1,70 @@
+{
+  "interval": "5m",
+  "limitations": [
+    "仅用于离线研究。过滤整日缺口可能造成样本选择偏差。未补齐缺失或停牌日。",
+    "人工导入时需自行核准证券身份、时区、交易日历、拆分复权和成交量单位。",
+    "内置日历只覆盖 2024–2028 年。其他年份仅按工作日和完整 78 根判断。",
+    "GetData 样本的开盘价多与前收相同，量的单位未确认。仅验证流程，详见 QUALITY.md。"
+  ],
+  "session": "09:30-16:00 ET, 78 bars",
+  "symbols": {
+    "AAPL": {
+      "days": 482,
+      "excluded_days": {},
+      "first": "2020-11-09",
+      "flat_overnight_opens": 1,
+      "fractional_volume_bars": 0,
+      "ignored_extended_bars": 0,
+      "last": "2022-10-12",
+      "rows": 37596,
+      "sha256": "fe64c8b42036faab78f13d608cba5b3d32bbe694463a0d1baf8adaf959556243",
+      "source": "itberrios/algotrading · data/clean/5min",
+      "source_sha256": "8553b081734169717daccf7222ef9ec7d7b63f3ac7c27dbf983cd8bde7191570",
+      "zero_volume_bars": 0
+    },
+    "GOOG": {
+      "days": 477,
+      "excluded_days": {},
+      "first": "2020-11-09",
+      "flat_overnight_opens": 0,
+      "fractional_volume_bars": 0,
+      "ignored_extended_bars": 0,
+      "last": "2022-10-12",
+      "rows": 37206,
+      "sha256": "ef2472f35a0608b81596237dd7b388045ac149eddc9e80af7bae0c1a2994dfa9",
+      "source": "itberrios/algotrading · data/clean/5min",
+      "source_sha256": "0cb5ebf7cd6b589ac330cf6f7fa49d1f0e1e682fcaecf74c1509cecad482da9d",
+      "zero_volume_bars": 0
+    },
+    "QCOM": {
+      "days": 482,
+      "excluded_days": {},
+      "first": "2020-11-09",
+      "flat_overnight_opens": 2,
+      "fractional_volume_bars": 0,
+      "ignored_extended_bars": 0,
+      "last": "2022-10-12",
+      "rows": 37596,
+      "sha256": "6d141263658273ca40626e6bd4b29c5cd76b0a26f019667e34805ff546d97633",
+      "source": "itberrios/algotrading · data/clean/5min",
+      "source_sha256": "3c9a30a4ca4db7dc5fd27eab4db480e26c1968c5afbe7e62da89ff67dc28eba9",
+      "zero_volume_bars": 0
+    },
+    "TSLA": {
+      "days": 482,
+      "excluded_days": {},
+      "first": "2020-11-09",
+      "flat_overnight_opens": 0,
+      "fractional_volume_bars": 0,
+      "ignored_extended_bars": 0,
+      "last": "2022-10-12",
+      "rows": 37596,
+      "sha256": "2c1e62c0846b2e3b04b8689bc0042c246026865b9ac52f2942ac5a747a5d0751",
+      "source": "itberrios/algotrading · data/clean/5min",
+      "source_sha256": "ac63956708c0c1b8310cb84c7ad8ee7d5ce9aa96d1d5b58e6958e175c639e002",
+      "zero_volume_bars": 0
+    }
+  },
+  "timestamp": "bar_start",
+  "timezone": "America/New_York"
+}

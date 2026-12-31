@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#160d11">
+    <title>Alpha Printer · 美股交易台</title>
+    <link rel="icon" href="/mark.svg">
+    <link rel="stylesheet" href="/desk.css">
+    <script defer src="/charts.js"></script>
+    <script defer src="/app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap head">
+        <a href="#desk" class="brand"><img src="/mark.svg" width="38" height="38" alt="">Alpha Printer</a>
+        <nav aria-label="主要页面">
+          <a href="#desk" class="active"><i data-i="grid"></i>交易台</a>
+          <a href="#study"><i data-i="chart"></i>个股研究</a>
+          <a href="#lab"><i data-i="layers"></i>回测验证</a>
+          <a href="#risk"><i data-i="shield"></i>风控接管</a>
+          <a href="#broker"><i data-i="bank"></i>嘉信成交</a>
+        </nav>
+        <div class="wallet">
+          <div><small>模拟净值 · USD</small><strong id="balance">—</strong></div>
+          <button class="icon" data-act="settings" title="模拟设置" aria-label="模拟设置">
+            <i data-i="settings"></i>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main class="wrap">
+      <div id="connection" role="status">正在连接本机交易引擎…</div>
+      <div id="terminal" hidden>
+        <div class="control row">
+          <div class="line">
+            <span id="status" class="badge"><i></i>模拟待机</span><b id="clock"></b><span class="label"
+            >ET</span><span id="progress"></span>
+          </div>
+          <div class="line wrapline controlBtns">
+            <select id="mode" title="执行方式" aria-label="执行方式">
+              <option value="auto">自动模拟</option>
+              <option value="manual">手动跟单</option>
+            </select>
+            <select id="speed" title="每秒推进的 5 分钟 K 线数量" aria-label="回放倍速">
+              <option value="1">1 根/秒</option>
+              <option value="4">4 根/秒</option>
+              <option value="12">12 根/秒</option>
+              <option value="40">40 根/秒</option>
+              <option value="160">160 根/秒</option>
+            </select>
+            <div class="line mini">
+              <button data-act="step" title="前进一根 5 分钟 K 线" aria-label="前进 5 分钟">
+                <i data-i="step"></i>
+              </button>
+              <button data-act="next" title="下一笔成交或最多推进 78 根" aria-label="下一笔成交">
+                <i data-i="skip"></i>
+              </button>
+            </div>
+            <button id="play" class="primary" data-act="toggle">启动模拟</button>
+            <button class="icon" data-act="reset" title="重置模拟" aria-label="重置模拟">
+              <i data-i="reset"></i>
+            </button>
+          </div>
+        </div>
+        <div id="notice" role="status" hidden></div>
+        <div id="approval" hidden></div>
+        <section id="desk">
+          <div id="tickers" class="tickers"></div>
+          <article class="portfolio">
+            <div class="row title">
+              <h2><i data-i="wallet"></i>投资组合</h2><span class="sub" id="strategy"></span>
+              <div class="line toEnd">
+                <span class="tag" id="preview">历史预览 · 启动后归零</span><div class="seg" id="period">
+                  <button data-period="1">当日</button>
+                  <button data-period="5">5 日</button>
+                  <button data-period="20">20 日</button>
+                  <button class="active" data-period="all">全部</button>
+                </div>
+              </div>
+            </div>
+            <div class="overview">
+              <div class="pnl">
+                <div class="hint">累计净盈亏 <span>USD</span></div>
+                <div class="big" id="pnl"></div>
+                <div class="line">
+                  <span class="label" id="navLabel">账户净值</span><b id="nav"></b><span id="roi"></span>
+                </div>
+                <div id="stats" class="stats"></div>
+              </div>
+              <div class="plot pnlPlot">
+                <canvas id="line" aria-label="组合累计盈亏曲线与可点击的成交标记"></canvas>
+              </div>
+            </div>
+          </article>
+          <article class="market">
+            <div class="row title">
+              <div class="line stockname">
+                <span id="coin"></span><h2 id="ticker"></h2><b id="px"></b><span id="change"></span>
+              </div>
+              <div class="seg" id="interval">
+                <button data-min="5" class="active">5m</button>
+                <button data-min="15">15m</button>
+                <button data-min="30">30m</button>
+              </div>
+              <div id="rules" class="line toEnd"></div>
+            </div>
+            <div class="row chartbar">
+              <div class="legend line">
+                <span class="pink">MA5</span><span class="gold">MA20</span><span class="good"
+                >B 买入 / 回补</span><span class="bad">S 卖出 / 卖空</span><span>◇ 信号</span>
+              </div>
+              <div class="line tools">
+                <button
+                  class="text"
+                  id="follow"
+                  data-act="follow"
+                  title="出现下一笔信号或成交时切换到对应股票"
+                >
+                  跟随成交
+                </button>
+                <button id="last" data-act="last">最近成交</button>
+                <select id="day" aria-label="选择复盘日期"></select>
+              </div>
+            </div>
+            <div class="plot candles">
+              <canvas id="candle" aria-label="所选股票 K 线、均线、成交量和买卖点"></canvas>
+            </div>
+            <div id="explain" class="foot row"></div>
+          </article>
+          <div class="three">
+            <article>
+              <div class="title row">
+                <h2><i data-i="scope"></i>股票扫描</h2>
+                <button class="text toEnd" data-act="settings">设置股票池 <i data-i="right"></i></button>
+              </div>
+              <div id="scan"></div>
+            </article>
+            <article>
+              <div class="title row">
+                <h2><i data-i="swap"></i>逐笔成交</h2>
+                <button data-act="ledger" class="text toEnd">全部记录 <i data-i="right"></i></button>
+              </div>
+              <div id="recent"></div>
+            </article>
+            <article>
+              <div class="title row">
+                <h2><i data-i="pulse"></i>决策日志</h2><span class="sub toEnd" id="logSource"></span>
+              </div>
+              <div id="decisions" class="feed"></div>
+            </article>
+          </div>
+          <article id="ledger">
+            <div class="row title">
+              <div class="tabs" id="ledgerTabs">
+                <button data-ledger="hold" class="active">持仓</button>
+                <button data-ledger="signals">信号与委托</button>
+                <button data-ledger="events">成交历史</button>
+              </div>
+              <button class="text toEnd" data-act="export"><i data-i="download"></i>导出成交</button>
+            </div>
+            <div id="ledgerRows"></div>
+          </article>
+        </section>
+
+        <section id="study" hidden>
+          <div class="heading row">
+            <div>
+              <h1>个股研究</h1>
+              <p>只允许所选股票入场，市场广度仍按全池计算。此处独立复盘，不计入模拟账户。</p>
+            </div>
+            <div class="line">
+              <button data-act="import"><i data-i="plus"></i> 导入 CSV</button>
+              <button data-act="settings">股票池设置</button>
+            </div>
+          </div>
+          <article>
+            <div class="row title">
+              <select id="studySymbol" aria-label="研究股票"></select><b id="studyName"></b><span class="tag"
+              >独立模拟</span>
+              <div class="line toEnd">
+                <button id="prevHit" title="上一个有成交的日期">‹ 上一笔</button>
+                <select id="studyDay" aria-label="研究日期"></select>
+                <button id="nextHit">下一笔 ›</button>
+              </div>
+            </div>
+            <div class="row chartbar">
+              <div class="legend line">
+                <span class="pink">MA5</span><span class="gold">MA20</span><span class="good"
+                >B 买入 / 回补</span><span class="bad">S 卖出 / 卖空</span><span>◇ 信号</span>
+              </div><span id="studyNote" class="label"></span>
+            </div>
+            <div class="plot tall"><canvas id="studyChart" aria-label="独立研究买卖点"></canvas></div>
+            <div id="studyRows"></div>
+          </article>
+          <article class="pad">
+            <h2>入场与退出规则</h2>
+            <div class="three plain">
+              <div>
+                <h3>01　早盘区间</h3>
+                <p>
+                  用美东 09:35 至 10:00 的高低价确定区间。收盘同时突破区间与 6
+                  根均价后，再检查量比与市场广度。
+                </p>
+              </div>
+              <div>
+                <h3>02　确认与撮合</h3>
+                <p>
+                  两根合计量比至少 1.2 倍，同向广度至少
+                  55%。最早在下根开盘按预定股数模拟执行，价格超出限价就放弃。
+                </p>
+              </div>
+              <div>
+                <h3>03　风险退出</h3>
+                <p>
+                  止损距离按区间宽度估算，止盈为其 1.8 倍。同根触及两者先计止损。15:50
+                  起清仓。研究页不执行严格准入过滤。
+                </p>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <section id="lab" hidden>
+          <div class="heading row">
+            <div>
+              <h1>回测验证</h1>
+              <p>固定参数报告 · 与正在运行的模拟账户隔离</p>
+            </div>
+            <div class="line">
+              <select id="labKey" aria-label="报告数据集"></select>
+              <button data-act="labExport"><i data-i="download"></i> 交易明细</button>
+            </div>
+          </div>
+          <div id="labError" role="status"></div>
+          <div id="report" hidden>
+            <article>
+              <div class="title row">
+                <h2>样本外表现</h2><span id="labRange" class="sub"></span><span class="tag toEnd"
+                >未获实盘准入</span>
+              </div>
+              <div class="stats wide" id="labStats"></div>
+              <div class="plot labplot"><canvas id="labLine" aria-label="样本外每日净盈亏"></canvas></div>
+              <div id="labCaption" class="foot"></div>
+            </article>
+            <article>
+              <div class="row title">
+                <div class="tabs" id="panels">
+                  <button class="active" data-panel="scenarios">成本与延迟</button>
+                  <button data-panel="blocks">分段验证</button>
+                  <button data-panel="symbols">分股表现</button>
+                  <button data-panel="other">策略对照</button>
+                </div>
+              </div>
+              <div id="matrix"></div>
+              <div id="matrixNote" class="foot"></div>
+            </article>
+            <div class="two">
+              <article class="pad">
+                <h2>回撤压力测试</h2>
+                <div id="bootstrap"></div>
+              </article>
+              <article class="pad">
+                <h2>实盘准入</h2>
+                <div id="checks"></div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section id="risk" hidden>
+          <div class="heading">
+            <h1>风控与接管</h1>
+            <p>这里的操作只影响本机模拟账户。真实委托状态不明确时，请先在券商端核对，避免重复下单。</p>
+          </div>
+          <div class="two">
+            <article class="pad">
+              <div class="row"><h2>账户风险</h2><span id="riskStatus" class="tag"></span></div>
+              <div id="limits"></div>
+              <div class="line">
+                <button id="freeze" data-act="freeze"></button>
+                <button class="danger" id="flatten" data-act="flatten">下一根平仓</button>
+              </div>
+              <p>
+                停止开仓会取消待执行信号，已有保护性退出仍有效。暂停时钟会让全部撮合停止。跳空或断流可能使回撤超过
+                10%。
+              </p>
+            </article>
+            <article class="pad">
+              <h2>订单回报超时演练</h2>
+              <p>
+                模拟发送后收不到券商回报。系统锁定交易与跟单，待你核对实际持仓、当日委托、逐笔成交和保护单。
+              </p>
+              <div id="fault"></div>
+              <p>部分成交、撤单未确认或查无记录时，请保持锁定。演练不会补单或修改真实账户。</p>
+              <a class="text" target="_blank" rel="noopener noreferrer" href="https://www.schwab.com/"
+              >前往嘉信证券 ↗</a>
+            </article>
+          </div>
+          <article>
+            <div class="title row"><h2>后端操作记录</h2><span class="sub">最近 100 条 · 纽约时间</span></div>
+            <div id="audit"></div>
+          </article>
+        </section>
+
+        <section id="broker" hidden>
+          <div class="heading row">
+            <div>
+              <h1>嘉信成交</h1>
+              <p>只读查询常规交易时段的真实成交流水和 5 分钟线。数据可能延迟，模拟订单不会送往嘉信。</p>
+            </div><span id="brokerState" class="tag"></span>
+          </div>
+          <article class="pad">
+            <div class="row">
+              <h2><i data-i="pulse"></i>盘中跟踪</h2><span class="sub"
+              >后台每分钟读取一次 · 最多 4 只 · 仅常规完整交易日</span>
+            </div>
+            <div class="line wrapline watchForm">
+              <input
+                id="watchSymbols"
+                aria-label="跟踪股票，以逗号分隔"
+                value="NVDA, MU"
+                maxlength="28"
+              ><button class="primary" id="watchStart" disabled>开始只读跟踪</button>
+              <button id="watchStop" disabled>停止并清空</button><span
+                id="watchMsg"
+                role="status"
+                class="label"
+              ></span>
+            </div>
+            <div class="line wrapline" id="watchList"></div>
+          </article>
+          <article>
+            <form id="brokerForm" class="title row">
+              <select id="brokerSymbol" aria-label="查询美股"></select><input
+                type="date"
+                id="brokerDay"
+                aria-label="纽约交易日"
+                required
+              ><button id="brokerBtn" class="primary">读取成交</button><span
+                class="sub"
+                id="brokerMsg"
+                role="status"
+              ></span>
+            </form>
+            <div id="brokerData" hidden>
+              <div class="row chartbar">
+                <div class="legend line">
+                  <span class="pink">MA5</span><span class="gold">MA20</span><span class="good"
+                  >B 买入 / 回补</span><span class="bad">S 卖出 / 卖空</span>
+                </div>
+              </div>
+              <div class="plot tall"><canvas id="brokerChart" aria-label="嘉信只读成交点"></canvas></div>
+              <div id="brokerRows"></div>
+            </div>
+            <div class="pad" id="brokerEmpty">
+              <h2>实盘下单已关闭</h2>
+              <p>
+                在本机服务进程中配置嘉信访问令牌与账户哈希后，可按代码与美东日期手动读取成交。请勿把令牌发到聊天或粘贴到网页。
+              </p>
+              <p>授权方式和限制见项目内的 docs/schwab.md。当前策略未通过实盘准入，订单网关与网页隔离。</p>
+            </div>
+          </article>
+        </section>
+        <footer class="row"><span id="source"></span><span>美东时间 · USD · 实盘下单关闭</span></footer>
+      </div>
+    </main>
+
+    <dialog id="settings">
+      <form id="config">
+        <div class="row">
+          <h2>模拟账户设置</h2>
+          <button class="icon" type="button" data-act="close" aria-label="关闭">×</button>
+        </div>
+        <div class="fields">
+          <label>行情样本<select id="dataset"></select></label><label>选股方式<select id="strict">
+              <option value="0">区间突破 · 研究</option>
+              <option value="1">严格滚动筛选</option>
+            </select></label>
+        </div>
+        <div class="row">
+          <h3>交易范围</h3>
+          <button type="button" class="text" data-act="all">全选</button>
+        </div>
+        <div id="pool"></div><small id="poolNote"></small>
+        <div class="fields">
+          <label>初始资金 / USD<input
+              name="capital"
+              min="1000"
+              max="10000000"
+              step="1"
+              type="number"
+              required
+            ></label>
+          <label>单笔风险 / %<input
+              name="risk"
+              min="0.01"
+              max="0.25"
+              step="0.01"
+              type="number"
+              required
+            ></label>
+          <label>单边滑点与半价差 / bp<input
+              name="slip"
+              min="0"
+              max="100"
+              step="0.1"
+              type="number"
+              required
+            ></label>
+          <label>每单佣金 / USD<input
+              name="commission"
+              min="0"
+              max="50"
+              step="0.01"
+              type="number"
+              required
+            ></label>
+          <label>借券年费 / %<input name="borrow" min="0" max="300" step="0.1" type="number" required></label>
+          <label>额外入场延迟<select name="delay">
+              <option value="0">无 · 下根开盘</option>
+              <option value="1">5 分钟</option>
+              <option value="2">10 分钟</option>
+            </select></label>
+        </div>
+        <label class="check"><input name="short" type="checkbox">允许模拟做空 ·
+          按一天计借券费，未核实券源</label>
+        <p id="settingsTip"></p>
+        <div class="row">
+          <button data-act="defaults" type="button">恢复默认</button>
+          <button class="primary" id="apply">应用并重置模拟</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="importModal">
+      <div class="row">
+        <h2>导入美股 5 分钟行情</h2>
+        <button class="icon" data-act="close" aria-label="关闭">×</button>
+      </div>
+      <p>
+        一次选择同源的 CSV，以股票代码命名，如 MU.csv。须有至少 25 个共同完整交易日，每日 78
+        根。纽约开盘时间带时区，合计不超过 30 MiB。
+      </p>
+      <pre>
+timestamp,open,high,low,close,volume
+2026-06-01T09:30:00-04:00,100,102,99,101,45000</pre>
+      <p id="allowed"></p>
+      <p>保存到本机 data/custom。不会覆盖已有数据。请核对数据授权、复权与缺口。</p>
+      <input type="file" id="files" multiple accept=".csv"><p id="importNote"></p>
+      <button class="primary" data-act="upload">校验并导入</button>
+    </dialog>
+    <div id="toast" role="status" hidden></div>
+  </body>
+</html>

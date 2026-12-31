@@ -1,0 +1,28 @@
+{
+  "common_first": "2021-09-02",
+  "common_last": "2026-09-30",
+  "common_sessions": 1264,
+  "complete": true,
+  "expected_sessions": 1244,
+  "missing_by_symbol": {
+    "AAPL": [],
+    "MU": [],
+    "NVDA": [],
+    "TSLA": []
+  },
+  "missing_research": [],
+  "requested_end": "2026-09-30",
+  "requested_start": "2021-10-01",
+  "research_first": "2021-10-01",
+  "research_last": "2026-09-30",
+  "research_ratio": 1.0,
+  "research_sessions": 1244,
+  "source": "Alpaca SIP 1m adjusted all · Liangzhi-Li/quant-papers-vs-baselines-data · 79458172 · 5m OHLCV",
+  "symbols": [
+    "AAPL",
+    "MU",
+    "NVDA",
+    "TSLA"
+  ],
+  "warmup_sessions": 20
+}

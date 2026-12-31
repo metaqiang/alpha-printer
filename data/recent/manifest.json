@@ -1,0 +1,135 @@
+{
+  "coverage": {
+    "common_first": "2021-09-02",
+    "common_last": "2026-09-30",
+    "common_sessions": 1264,
+    "complete": true,
+    "expected_sessions": 1244,
+    "requested_end": "2026-09-30",
+    "requested_start": "2021-10-01",
+    "research_first": "2021-10-01",
+    "research_last": "2026-09-30",
+    "research_ratio": 1.0,
+    "research_sessions": 1244,
+    "source": "Alpaca SIP 1m adjusted all · Liangzhi-Li/quant-papers-vs-baselines-data · 79458172 · 5m OHLCV",
+    "symbols": [
+      "AAPL",
+      "MU",
+      "NVDA",
+      "TSLA"
+    ],
+    "warmup_sessions": 20
+  },
+  "coverage_sha256": "5e910ea727cf72af7fea4c94d0d3dbe6764678b6437b405540f426f134a5729a",
+  "interval": "5m",
+  "limitations": [
+    "只保留 78 根齐全且成交量为正的常规交易日，未补缺。剔除整日、选股及复权可能引入偏差。",
+    "日期按纽约时间，以 K 线开始时刻标注。完整日历仅覆盖 2020 至 2028 年。",
+    "需核实证券身份、拆股、复权和行情授权。历史覆盖不构成未来盈利保证。"
+  ],
+  "session": "09:30-16:00 ET, 78 bars",
+  "symbols": {
+    "AAPL": {
+      "days": 1264,
+      "excluded_days": {
+        "2021-11-26": "重复、缺失或错位，共 42 根",
+        "2022-11-25": "重复、缺失或错位，共 42 根",
+        "2023-07-03": "重复、缺失或错位，共 42 根",
+        "2023-11-24": "重复、缺失或错位，共 42 根",
+        "2024-07-03": "非完整交易日",
+        "2024-11-29": "非完整交易日",
+        "2024-12-24": "非完整交易日",
+        "2025-07-03": "非完整交易日",
+        "2025-11-28": "非完整交易日",
+        "2025-12-24": "非完整交易日"
+      },
+      "first": "2021-09-02",
+      "flat_overnight_opens": 10,
+      "fractional_volume_bars": 0,
+      "ignored_extended_bars": 0,
+      "last": "2026-09-30",
+      "rows": 98592,
+      "sha256": "6421d36d84e80698a37af7bd62bae56f378f2b4d339caa18789b86d44c3c48d7",
+      "source": "Alpaca SIP 1m adjusted all · Liangzhi-Li/quant-papers-vs-baselines-data · 79458172 · 5m OHLCV",
+      "source_sha256": "d2a33bb41a1768fa8e9e8063e409439eab0cb0fc24028e38c6ed6b488dba6c76",
+      "zero_volume_bars": 0
+    },
+    "MU": {
+      "days": 1264,
+      "excluded_days": {
+        "2021-11-26": "重复、缺失或错位，共 42 根",
+        "2022-11-25": "重复、缺失或错位，共 42 根",
+        "2023-07-03": "重复、缺失或错位，共 42 根",
+        "2023-11-24": "重复、缺失或错位，共 42 根",
+        "2024-07-03": "非完整交易日",
+        "2024-11-29": "非完整交易日",
+        "2024-12-24": "非完整交易日",
+        "2025-07-03": "非完整交易日",
+        "2025-11-28": "非完整交易日",
+        "2025-12-24": "非完整交易日"
+      },
+      "first": "2021-09-02",
+      "flat_overnight_opens": 3,
+      "fractional_volume_bars": 0,
+      "ignored_extended_bars": 0,
+      "last": "2026-09-30",
+      "rows": 98592,
+      "sha256": "c7121104d963c5c080d94c3854d462bdb330968c9fe8e0615eb97ef2a3c37cf2",
+      "source": "Alpaca SIP 1m adjusted all · Liangzhi-Li/quant-papers-vs-baselines-data · 79458172 · 5m OHLCV",
+      "source_sha256": "4ceb0c9902f98e1478f3b4400c86236685c9394c000f9d08fd8d4078f0474a29",
+      "zero_volume_bars": 0
+    },
+    "NVDA": {
+      "days": 1264,
+      "excluded_days": {
+        "2021-11-26": "重复、缺失或错位，共 42 根",
+        "2022-11-25": "重复、缺失或错位，共 42 根",
+        "2023-07-03": "重复、缺失或错位，共 42 根",
+        "2023-11-24": "重复、缺失或错位，共 42 根",
+        "2024-07-03": "非完整交易日",
+        "2024-11-29": "非完整交易日",
+        "2024-12-24": "非完整交易日",
+        "2025-07-03": "非完整交易日",
+        "2025-11-28": "非完整交易日",
+        "2025-12-24": "非完整交易日"
+      },
+      "first": "2021-09-02",
+      "flat_overnight_opens": 19,
+      "fractional_volume_bars": 0,
+      "ignored_extended_bars": 0,
+      "last": "2026-09-30",
+      "rows": 98592,
+      "sha256": "f97e80a6b55edc622d9cdbe9fef33a7b60113f8416b9a13742ec27775f1ea39d",
+      "source": "Alpaca SIP 1m adjusted all · Liangzhi-Li/quant-papers-vs-baselines-data · 79458172 · 5m OHLCV",
+      "source_sha256": "8bc11d69347776c13436f66124901b32f7b5cf6bc44c7fdd6794c28670b73a3b",
+      "zero_volume_bars": 0
+    },
+    "TSLA": {
+      "days": 1264,
+      "excluded_days": {
+        "2021-11-26": "重复、缺失或错位，共 42 根",
+        "2022-11-25": "重复、缺失或错位，共 42 根",
+        "2023-07-03": "重复、缺失或错位，共 42 根",
+        "2023-11-24": "重复、缺失或错位，共 42 根",
+        "2024-07-03": "非完整交易日",
+        "2024-11-29": "非完整交易日",
+        "2024-12-24": "非完整交易日",
+        "2025-07-03": "非完整交易日",
+        "2025-11-28": "非完整交易日",
+        "2025-12-24": "非完整交易日"
+      },
+      "first": "2021-09-02",
+      "flat_overnight_opens": 0,
+      "fractional_volume_bars": 0,
+      "ignored_extended_bars": 0,
+      "last": "2026-09-30",
+      "rows": 98592,
+      "sha256": "4323e419aa96ba5f98dfe1c88498d44979413ad35c344f0de5544d3b45e9e587",
+      "source": "Alpaca SIP 1m adjusted all · Liangzhi-Li/quant-papers-vs-baselines-data · 79458172 · 5m OHLCV",
+      "source_sha256": "83c4060458f6e54d8c8317d4ef8c32298301f78d12ea47e20feef217a27386e8",
+      "zero_volume_bars": 0
+    }
+  },
+  "timestamp": "bar_start",
+  "timezone": "America/New_York"
+}

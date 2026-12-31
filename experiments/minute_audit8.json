@@ -1,0 +1,110 @@
+{
+  "v7": {
+    "trades": 550,
+    "sha256": {
+      "AAPL": "fa19ea70396264aaa04c2757a98dad07bd9602c78a412283b4a8f76aac931990",
+      "AMD": "31abcb5a781115351b3749c8695a2d59960ada0079cd94e6be221412ce966106",
+      "INTC": "6c2534b27c835d728e6d9eeb12e25122f52967faf69dd761864fcb1891ea5730",
+      "MSFT": "105665014efc4490113c3fecf799c0d0cec265a7a6eddb36578d517a4d961ea9",
+      "NVDA": "4a9b2a1442eb19119a8e1011b160909bf38b5b15a6e94548487981fb8d955d51",
+      "TSLA": "77389892eb200a85a54c9a3504c349ed69fde4b3f489211e5fe7313c9c405468"
+    },
+    "capital": 50000.0,
+    "slipBp": 3,
+    "commission": 0,
+    "annualBorrowPct": 5,
+    "method": "沿用五分钟信号、股数、止损和止盈。独立合并五分钟行情复算原成交，再按一分钟重放保护单并以每分钟收盘盯市。未重算仓位和风控决策。",
+    "expectedSessionMinutes": 214500,
+    "missingOrInvalidMinutes": 0,
+    "missingFromEntryToCutoff": 0,
+    "complete": true,
+    "originalMatched": true,
+    "originalMismatches": {
+      "entry": 0,
+      "entry_fee": 0,
+      "exit": 0,
+      "exit_fee": 0,
+      "pnl": 0,
+      "exitBucket": 0,
+      "reason": 0
+    },
+    "fiveMinute": {
+      "equity": 91251.72334427401,
+      "total": 0.8250344668854803,
+      "mdd": 0.0791076305524635,
+      "marks": 24886
+    },
+    "oneMinute": {
+      "equity": 91251.72334427401,
+      "total": 0.8250344668854803,
+      "mdd": 0.08153911100132427,
+      "marks": 122804
+    },
+    "oneMinuteExitReasons": {
+      "止损": 169,
+      "尾盘清仓": 267,
+      "止盈": 114
+    },
+    "equityDifference": 0.0,
+    "ties5m": 0,
+    "ties1m": 0,
+    "differentFirstBarrier": 0,
+    "differentExitBucket": 0,
+    "differentExitPrice": 0,
+    "additionalStopGaps": 0
+  },
+  "v8": {
+    "trades": 443,
+    "sha256": {
+      "AAPL": "fa19ea70396264aaa04c2757a98dad07bd9602c78a412283b4a8f76aac931990",
+      "AMD": "31abcb5a781115351b3749c8695a2d59960ada0079cd94e6be221412ce966106",
+      "INTC": "6c2534b27c835d728e6d9eeb12e25122f52967faf69dd761864fcb1891ea5730",
+      "MSFT": "105665014efc4490113c3fecf799c0d0cec265a7a6eddb36578d517a4d961ea9",
+      "NVDA": "4a9b2a1442eb19119a8e1011b160909bf38b5b15a6e94548487981fb8d955d51",
+      "TSLA": "77389892eb200a85a54c9a3504c349ed69fde4b3f489211e5fe7313c9c405468"
+    },
+    "capital": 50000.0,
+    "slipBp": 3,
+    "commission": 0,
+    "annualBorrowPct": 5,
+    "method": "沿用五分钟信号、股数、止损和止盈。独立合并五分钟行情复算原成交，再按一分钟重放保护单并以每分钟收盘盯市。未重算仓位和风控决策。",
+    "expectedSessionMinutes": 172770,
+    "missingOrInvalidMinutes": 0,
+    "missingFromEntryToCutoff": 0,
+    "complete": true,
+    "originalMatched": true,
+    "originalMismatches": {
+      "entry": 0,
+      "entry_fee": 0,
+      "exit": 0,
+      "exit_fee": 0,
+      "pnl": 0,
+      "exitBucket": 0,
+      "reason": 0
+    },
+    "fiveMinute": {
+      "equity": 161132.63544220355,
+      "total": 2.222652708844071,
+      "mdd": 0.06894331542829346,
+      "marks": 24065
+    },
+    "oneMinute": {
+      "equity": 161132.63544220355,
+      "total": 2.222652708844071,
+      "mdd": 0.06971565930055701,
+      "marks": 118870
+    },
+    "oneMinuteExitReasons": {
+      "止损": 132,
+      "尾盘清仓": 284,
+      "止盈": 27
+    },
+    "equityDifference": 0.0,
+    "ties5m": 0,
+    "ties1m": 0,
+    "differentFirstBarrier": 0,
+    "differentExitBucket": 0,
+    "differentExitPrice": 0,
+    "additionalStopGaps": 0
+  }
+}

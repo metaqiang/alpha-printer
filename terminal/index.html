@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#150709">
+    <title>Alpha Printer · 美股实盘跟单交易台</title>
+    <link rel="icon" href="/mark.svg">
+    <link rel="stylesheet" href="/desk.css">
+    <script defer src="/charts.js"></script>
+    <script defer src="/lab.js"></script>
+    <script defer src="/app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap head">
+        <a href="#desk" class="brand"><img src="/mark.svg" width="38" height="38" alt=""><span
+            class="brandCopy"
+          >ALPHA PRINTER<small>US EQUITIES · LIVE DESK</small></span></a>
+        <nav aria-label="主要页面">
+          <a href="#desk" class="active"><i data-i="grid"></i>交易台</a>
+          <a href="#lab"><i data-i="chart"></i>策略回测</a>
+          <a href="#risk"><i data-i="shield"></i>风控参数</a>
+          <a href="#broker"><i data-i="bank"></i>嘉信成交</a>
+        </nav>
+        <div class="wallet">
+          <a href="#desk" class="badge" id="status"></a>
+          <div><small>实盘净值 · USD</small><strong id="balance">—</strong></div>
+          <button class="icon" data-act="settings" title="实盘账户与仓位设置" aria-label="实盘账户与仓位设置">
+            <i data-i="settings"></i>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main class="wrap">
+      <div id="connection" role="status">正在连接实时美股行情与仓位引擎…</div>
+      <div id="terminal" hidden>
+        <div id="notice" role="status" hidden></div>
+
+        <section id="desk">
+          <div class="control row">
+            <div class="line wrapline">
+              <span class="marketlight" id="marketHours">纽约时间</span><b id="clock"></b><span
+                class="label etZone"
+              >ET</span><span id="progress"></span><span class="tag" id="phaseTag"></span>
+            </div>
+            <div class="line wrapline controlBtns">
+              <button class="sourceBtn" data-act="settings" id="feed"></button>
+              <button id="autoRefreshBtn" data-act="autoRefresh"></button>
+              <button id="refreshBtn" class="primary" data-act="refresh">立即刷新实时数据</button>
+            </div>
+          </div>
+
+          <div class="stockRail" role="group" aria-label="实时监控股票池">
+            <button type="button" id="stockPrev" aria-controls="tickers" aria-label="向左浏览股票" hidden>
+              ‹
+            </button>
+            <div id="tickers" class="tickers"></div>
+            <button type="button" id="stockNext" aria-controls="tickers" aria-label="向右浏览股票" hidden>
+              ›
+            </button>
+          </div>
+
+          <article class="portfolio optimalCard">
+            <div class="row title">
+              <h2><i data-i="wallet"></i>手动跟单 · 最优仓位决策</h2>
+              <span class="sub" id="strategy"></span>
+              <div class="line toEnd wrapline">
+                <span class="sub" id="countdown"></span>
+                <span class="sub" id="dataStamp"></span>
+                <span class="tag" id="sessionBadge"></span>
+              </div>
+            </div>
+
+            <form id="quickAccount" class="quickAccount row" aria-label="快速调整实盘净值与仓位参数">
+              <label>当前实盘净值 (USD)<input id="quickNav" name="nav" type="number" min="1000" max="10000000" step="100" required></label>
+              <label>历史峰值净值 (USD)<input id="quickPeak" name="peak" type="number" min="1000" max="100000000" step="100" required></label>
+              <label>单笔风险预算 (%)<input id="quickRisk" name="risk" type="number" min="0.01" max="0.90" step="0.01" required></label>
+              <label class="check"><input id="quickShort" name="short" type="checkbox">允许做空</label>
+              <button type="submit" id="quickApply">重算最优仓位</button>
+              <button type="button" class="text toEnd" data-act="settings">高级成本与股票池设置 <i data-i="right"></i></button>
+            </form>
+
+            <div class="optimalGrid">
+              <div class="optimalMain" id="optimalHero"></div>
+              <div class="optimalSide" id="sizingDetail"></div>
+            </div>
+          </article>
+
+          <article id="manualFillCard" class="manualFillCard">
+            <div class="row title">
+              <h2><i data-i="swap"></i>我的实盘成交跟踪</h2>
+              <span class="sub">手工在券商成交后录入，按实时行情监控 1.5% 止损、5.0% 止盈与 15:50 尾盘退出</span>
+            </div>
+            <div id="manualFillBody"></div>
+          </article>
+
+          <article class="market">
+            <div class="row title">
+              <div class="line stockname">
+                <span id="coin"></span><h2 id="ticker"></h2><b id="px"></b><span id="change"></span>
+              </div>
+              <div class="seg" id="interval">
+                <button data-min="5" class="active">5m</button>
+                <button data-min="15">15m</button>
+                <button data-min="30">30m</button>
+              </div>
+              <div id="rules" class="line toEnd"></div>
+            </div>
+            <div class="row chartbar">
+              <div class="legend line">
+                <span class="pink">MA5</span><span class="gold">MA20</span><span class="good"
+                >B 买入 / 回补参考</span><span class="bad">S 卖出 / 卖空参考</span><span>◇ 10:00 信号</span>
+              </div>
+              <div class="line tools">
+                <span class="sub" id="barStamp"></span>
+              </div>
+            </div>
+            <div class="plot candles">
+              <div id="targetGauge" hidden></div>
+              <div id="emptyPrice" class="chartPause" hidden>
+                <div class="centerPane">
+                  <i data-i="chart"></i><strong id="idleTitle">正在加载实时 K 线</strong><small id="idleHint"></small>
+                </div>
+              </div>
+              <canvas id="candle" aria-label="所选股票实时 K 线、均线、成交量与信号位置"></canvas>
+            </div>
+            <div id="explain" class="foot row"></div>
+          </article>
+
+          <article id="matrixCard">
+            <div class="row title">
+              <h2><i data-i="scope"></i>全池标的实时规则与参考仓位诊断</h2>
+              <span class="sub" id="baselineNote"></span>
+              <button class="text toEnd" data-act="settings">设置股票池 <i data-i="right"></i></button>
+            </div>
+            <div id="scanMatrix"></div>
+          </article>
+
+          <article id="ledger">
+            <div class="row title">
+              <div class="tabs" id="ledgerTabs">
+                <button data-ledger="recent" class="active">近期真实交易日信号与仓位</button>
+                <button data-ledger="logs">行情与参数日志</button>
+              </div>
+              <button class="text toEnd" data-act="export"><i data-i="download"></i>导出近期记录</button>
+            </div>
+            <div id="ledgerRows"></div>
+          </article>
+        </section>
+
+        <section id="lab" hidden>
+          <div class="heading row">
+            <div class="line wrapline"><h1>策略回测</h1><span class="tag" id="modelName"></span>
+              <a id="review" href="/strategy.pdf" download="Alpha-Printer-Strategy-9.pdf" hidden>策略审阅 PDF</a>
+            </div>
+            <span id="extent"></span>
+          </div>
+          <article class="labControls">
+            <form id="runForm">
+              <div class="queries">
+                <label>真实行情数据源<select id="labSource" aria-label="回测真实行情数据源">
+                    <option value="market">历史十年真实行情 · Alpaca SIP</option>
+                    <option value="live">近期实时真实行情 · CNBC 同步</option>
+                  </select></label>
+                <label>开始日期<input type="date" id="from" required></label>
+                <label>结束日期<input type="date" id="to" required></label>
+                <button type="submit" id="runLab" class="primary"><i data-i="play"></i>运行回测</button>
+                <button type="button" id="syncLiveLab" hidden><i data-i="reset"></i>同步最新真实行情</button>
+                <button type="button" id="labMore" aria-expanded="false" aria-controls="extra">
+                  <i data-i="settings"></i>标的与成本
+                </button>
+              </div>
+              <div class="row quick">
+                <div class="line wrapline shortcuts" id="presets">
+                  <button type="button" id="blockBack" title="向前移动一个等长区间" aria-label="上一区间">
+                    ‹
+                  </button>
+                  <button type="button" id="blockNext" title="向后移动一个等长区间" aria-label="下一区间">
+                    ›
+                  </button>
+                  <button type="button" data-span="14">近 14 天</button>
+                  <button type="button" data-span="30">30 天</button>
+                  <button type="button" data-span="90">90 天</button>
+                  <button type="button" data-span="180">180 天</button>
+                  <button type="button" data-span="365">1 年</button>
+                  <button type="button" data-span="1095">3 年</button>
+                  <button type="button" data-span="1825" id="fiveYear" hidden>5 年</button>
+                  <button type="button" data-span="full" id="allPeriod">全部</button>
+                </div>
+                <span class="sub" id="labSourceNote"></span>
+              </div>
+              <div id="extra" hidden>
+                <div class="line wrapline">
+                  <h3>交易标的</h3>
+                  <div id="universe" class="line wrapline"></div>
+                  <button class="text" id="allLab" type="button">全选</button>
+                  <button class="text" id="clearLab" type="button">清空</button>
+                </div>
+                <p id="historyScope" class="sub" hidden></p>
+                <div class="fields" id="labFields"></div>
+                <div class="row wrapline">
+                  <label class="check"><input type="checkbox" name="short">允许做空</label>
+                  <button class="text" id="restoreLab" type="button">恢复默认标的与成本</button>
+                </div>
+              </div>
+            </form>
+          </article>
+          <div id="labError" hidden role="status"></div>
+          <div id="report" hidden>
+            <article class="backSummary">
+              <div class="title row">
+                <h2 id="labTitle"></h2><span id="labRange" class="sub"></span><span
+                  class="tag toEnd"
+                  id="segment"
+                ></span>
+                <button type="button" class="text" id="copySettings" title="将当前回测参数同步到交易台最优仓位设置">
+                  同步参数至交易台 ↗
+                </button>
+              </div>
+              <div class="resultsSummary">
+                <div class="stats" id="labStats">
+                  <div id="cagr" hidden></div>
+                  <div><small>总收益率</small><b id="labReturn"></b></div>
+                  <div title="按 5 分钟收盘净值计算"><small>最大回撤</small><b id="labDrawdown"></b></div>
+                  <div><small>年化夏普</small><b id="labSharpe"></b></div>
+                </div>
+                <div class="labCurve">
+                  <div class="line"><span class="label">累计净盈亏</span><b id="labNet"></b></div>
+                  <div class="plot labplot">
+                    <canvas id="labLine" aria-label="回测净盈亏曲线，可点击买卖点"></canvas>
+                  </div>
+                </div>
+              </div>
+              <div class="stats" id="tradeStats"></div>
+              <div id="attribution" class="row"></div>
+            </article>
+            <div class="analysisTables">
+              <article class="holdings">
+                <div class="title row">
+                  <h2>每日持仓</h2>
+                  <button id="saveDays" title="导出每日逐股持仓" aria-label="导出每日逐股持仓" class="text">
+                    <i data-i="download"></i>
+                  </button>
+                  <button id="clearDate" class="text toEnd">全部日期</button>
+                </div>
+                <div class="line dateTools">
+                  <input id="locate" type="date" aria-label="定位交易日"><button
+                    id="prevDate"
+                    title="上一个交易日"
+                  >
+                    ‹
+                  </button>
+                  <button id="nextDate" title="下一个交易日">›</button>
+                </div>
+                <div id="dateList" class="dateList"></div>
+              </article>
+              <div class="ledgerStack">
+                <article id="dayCard" hidden>
+                  <div class="title row">
+                    <h2 id="dayName"></h2><span id="dayValue" class="sub"></span><button
+                      class="text toEnd"
+                      id="clearPin"
+                    >
+                      取消日期筛选 ×
+                    </button>
+                  </div>
+                  <div id="stockDay"></div>
+                </article>
+                <article id="blotter">
+                  <div class="title row">
+                    <div class="tabs" id="views">
+                      <button class="active" data-view="trades">交易明细</button>
+                      <button data-view="years">年度表现</button>
+                      <button data-view="events">逐笔成交</button>
+                      <button data-view="symbols">分股统计</button>
+                      <button data-view="windows">滚动窗口</button>
+                      <button data-view="scenarios">压力测试</button>
+                    </div>
+                    <button id="downloadLab" class="text toEnd" title="导出当前表格">
+                      <i data-i="download"></i> CSV
+                    </button>
+                  </div>
+                  <div class="row" id="filters">
+                    <div class="line wrapline">
+                      <select id="filterSymbol" aria-label="按股票筛选明细"></select>
+                      <select id="filterOutcome" aria-label="按盈亏筛选">
+                        <option value="">全部结果</option>
+                        <option value="won">盈利</option>
+                        <option value="lost">亏损</option>
+                      </select>
+                    </div>
+                    <span id="rowCount" class="label"></span>
+                  </div>
+                  <div id="yearTargets" hidden></div>
+                  <div id="windowStats" hidden>
+                    <div id="windowRates"></div>
+                    <small>下表列出 14 天明细。窗口按自然日滚动，彼此重叠，盈利占比仅反映历史频率。</small>
+                  </div>
+                  <div id="matrix"></div>
+                  <div id="networkStudy" hidden></div>
+                  <div id="matrixNote" role="status"></div>
+                </article>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="risk" hidden>
+          <div class="heading row">
+            <h1>风控与仓位规则</h1>
+            <span class="tag">实盘跟单风控</span>
+          </div>
+          <div class="two">
+            <article class="pad">
+              <div class="row"><h2>账户回撤与限额状态</h2><span id="riskStatus" class="tag"></span></div>
+              <div id="limits"></div>
+              <div class="line">
+                <button id="freeze" data-act="freeze"></button>
+                <button data-act="settings">修改实盘净值与峰值</button>
+              </div>
+            </article>
+            <article class="pad">
+              <h2>手动跟单执行纪律（不隔夜）</h2>
+              <div id="discipline" class="disciplineList">
+                <div class="kv"><span>10:00 ET 信号锁定</span><b>确认股票、方向、最优股数与 ±0.5% 限价</b></div>
+                <div class="kv"><span>10:05 ET 单次限价入场</span><b>超限价直接放弃，不追价、不补单</b></div>
+                <div class="kv"><span>成交后立即设原生保护单</span><b>在券商端设置 1.5% 止损与 5.0% 止盈</b></div>
+                <div class="kv"><span>15:50 ET 尾盘清仓（不隔夜）</span><b>规避盘后/盘前财报与隔夜跳空击穿止损</b></div>
+                <div class="kv"><span>实盘账户与保护核对</span><b>一切持仓与挂单以券商官方回报为准</b></div>
+              </div>
+              <a class="text" target="_blank" rel="noopener noreferrer" href="https://www.schwab.com/"
+              >前往嘉信证券核对实盘 ↗</a>
+            </article>
+          </div>
+          <article>
+            <div class="title row"><h2>操作与行情日志</h2><span class="sub">最近 40 条 · 纽约时间</span></div>
+            <div id="audit"></div>
+          </article>
+        </section>
+
+        <section id="broker" hidden>
+          <div class="heading row">
+            <div class="line"><h1>嘉信成交</h1><span class="tag">只读 · 实盘下单关闭</span></div>
+            <span id="brokerState" class="sub"></span>
+          </div>
+          <article class="pad">
+            <div class="row">
+              <h2><i data-i="pulse"></i>盘中跟踪</h2>
+            </div>
+            <div class="line wrapline watchForm">
+              <input
+                id="watchSymbols"
+                aria-label="跟踪股票，以逗号分隔"
+                value="NVDA, MU"
+                maxlength="28"
+              ><button class="primary" id="watchStart" disabled>开始只读跟踪</button>
+              <button id="watchStop" disabled>停止并清空</button><span
+                id="watchMsg"
+                role="status"
+                class="label"
+              ></span>
+            </div>
+            <div class="line wrapline" id="watchList"></div>
+          </article>
+          <article>
+            <form id="brokerForm" class="title row">
+              <select id="brokerSymbol" aria-label="查询美股"></select><input
+                type="date"
+                id="brokerDay"
+                aria-label="纽约交易日"
+                required
+              ><button id="brokerBtn" class="primary">读取成交</button><span
+                class="sub"
+                id="brokerMsg"
+                role="status"
+              ></span>
+            </form>
+            <div id="brokerData" hidden>
+              <div class="row chartbar">
+                <div class="legend line">
+                  <span class="pink">MA5</span><span class="gold">MA20</span><span class="good"
+                  >B 买入 / 回补</span><span class="bad">S 卖出 / 卖空</span>
+                </div>
+              </div>
+              <div class="plot tall"><canvas id="brokerChart" aria-label="嘉信只读成交点"></canvas></div>
+              <div id="brokerRows"></div>
+            </div>
+            <div class="empty" id="brokerEmpty">暂无成交数据</div>
+          </article>
+        </section>
+      </div>
+    </main>
+
+    <dialog id="detail">
+      <div class="row">
+        <div class="line wrapline">
+          <h2 id="detailTitle"></h2><span class="tag">成交复盘 · ET</span><span id="detailSizing"></span>
+        </div>
+        <button class="icon" data-act="close" aria-label="关闭复盘">×</button>
+      </div>
+      <div class="row chartbar">
+        <div class="legend line">
+          <span class="pink">MA5</span><span class="gold">MA20</span><span class="good"
+          >B 买入 / 回补</span><span class="bad">S 卖出 / 卖空</span><span>◇ 信号</span>
+        </div><span class="sub" id="detailHint"></span>
+      </div>
+      <div class="plot tall"><canvas id="detailChart" aria-label="回测当日 K 线及买卖点"></canvas></div>
+      <div id="detailTrades"></div>
+    </dialog>
+
+    <dialog id="settings">
+      <form id="config">
+        <div class="row">
+          <h2>实盘账户与仓位设置</h2>
+          <button class="icon" type="button" data-act="close" aria-label="关闭">×</button>
+        </div>
+        <div class="fields">
+          <label>实时行情来源<select id="feedSelect">
+              <option value="live">CNBC 实时美股行情 · 真实报价</option>
+              <option value="schwab">嘉信只读行情 · 真实报价</option>
+            </select></label>
+          <div class="fixedModel">交易策略<strong id="liveModelName"></strong></div>
+        </div>
+        <div class="row">
+          <h3>交易标的 <span id="poolNote"></span></h3>
+          <button type="button" class="text" data-act="all">恢复默认六股</button>
+        </div>
+        <div id="pool"></div>
+        <div class="fields" id="costFields">
+          <label>当前实盘净值 / USD<input
+              name="capital"
+              min="1000"
+              max="10000000"
+              step="1"
+              type="number"
+              required
+            ></label>
+          <label>单笔风险预算上限 / %<input
+              name="risk"
+              min="0.01"
+              max="0.90"
+              step="0.01"
+              type="number"
+              required
+            ></label>
+          <label>单边滑点与半价差 / bp<input
+              name="slip"
+              min="0"
+              max="100"
+              step="0.1"
+              type="number"
+              required
+            ></label>
+          <label>每单佣金 / USD<input
+              name="commission"
+              min="0"
+              max="50"
+              step="0.01"
+              type="number"
+              required
+            ></label>
+          <label>借券年费 / %<input name="borrow" min="0" max="300" step="0.1" type="number" required></label>
+          <label>信号至入场等待<select name="delay">
+              <option value="1">5 分钟（10:05 ET）</option>
+              <option value="2">10 分钟（10:10 ET）</option>
+            </select></label>
+          <div class="riskPreview" role="status"></div>
+        </div>
+        <div class="fields peakFields">
+          <label>账户历史峰值净值 / USD<input
+              id="peakInput"
+              name="peak"
+              min="1000"
+              max="100000000"
+              step="1"
+              type="number"
+              required
+            ></label>
+          <label>当日开盘净值 / USD<input
+              id="dailyOpenInput"
+              name="dailyOpenNav"
+              min="1000"
+              max="100000000"
+              step="1"
+              type="number"
+              required
+            ></label>
+        </div>
+        <label class="check"><input name="short" type="checkbox">允许做空（需券商保证金与可借券权限）</label>
+        <p id="settingsTip" role="status"></p>
+        <div class="row">
+          <button data-act="defaults" type="button">恢复默认</button>
+          <button class="primary" id="apply">保存并重算最优仓位</button>
+        </div>
+      </form>
+    </dialog>
+    <div id="toast" role="status" hidden></div>
+  </body>
+</html>

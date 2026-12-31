@@ -1,0 +1,316 @@
+{
+  "source": {
+    "AAPL": "fa19ea70396264aaa04c2757a98dad07bd9602c78a412283b4a8f76aac931990",
+    "AMD": "31abcb5a781115351b3749c8695a2d59960ada0079cd94e6be221412ce966106",
+    "INTC": "6c2534b27c835d728e6d9eeb12e25122f52967faf69dd761864fcb1891ea5730",
+    "MSFT": "105665014efc4490113c3fecf799c0d0cec265a7a6eddb36578d517a4d961ea9",
+    "NVDA": "4a9b2a1442eb19119a8e1011b160909bf38b5b15a6e94548487981fb8d955d51",
+    "TSLA": "77389892eb200a85a54c9a3504c349ed69fde4b3f489211e5fe7313c9c405468"
+  },
+  "start": "2016-10-03",
+  "end": "2026-09-30",
+  "days": 2491,
+  "orders": 753,
+  "capital": 50000,
+  "slipBp": 3,
+  "commission": 0,
+  "borrowPct": 5,
+  "riskPct": 0.9,
+  "target": 0.05,
+  "plannedEntryET": "10:05",
+  "steps": [
+    [
+      0.04,
+      0.5
+    ],
+    [
+      0.06,
+      0.25
+    ]
+  ],
+  "repeatedMixed": {
+    "paths": 100,
+    "firstSeed": 20261230,
+    "complete": 100,
+    "cagr": {
+      "p05": 0.14390490712909046,
+      "median": 0.15535666380437896,
+      "p95": 0.16797830974952768
+    },
+    "mdd": {
+      "p05": 0.06385528463097286,
+      "median": 0.06629351665025357,
+      "p95": 0.07026114973493205
+    },
+    "filled": {
+      "p05": 597.0,
+      "median": 604.0,
+      "p95": 610.05
+    },
+    "interrupted": {
+      "p05": 9.0,
+      "median": 15.0,
+      "p95": 22.05
+    }
+  },
+  "network": {
+    "seed": 20261230,
+    "extraMinutePct": {
+      "mixed": {
+        "0": 90,
+        "1": 5,
+        "2": 2,
+        "5": 1,
+        "interrupted": 2
+      },
+      "outage": {
+        "0": 98,
+        "interrupted": 2
+      }
+    }
+  },
+  "assumptions": [
+    "冻结 10:00 的全部入场计划，按各自净值重算整数股数，首次报价加滑点后超限或缺失即放弃。",
+    "延迟以原计划为起点。extraMinutes 为空时，按固定随机种子逐单独立抽样，断网则错过入场。概率为情景假设，非网络实测。",
+    "保护单随成交生效，跳空止损用开盘价，同一分钟内双触发先止损。定时退出以纽约时间 15:50 或延迟至 15:51 的开盘价计。",
+    "仅用有记录的分钟盯市。持有中缺少分钟时不补价，继续观察下一根，无法排除期间触及保护价。缺少强制平仓报价则中止。",
+    "逐分钟收盘更新回撤。新单按日初回撤达到的最高档系数缩减预算和名义金额上限，各档不累乘。日亏 1.25% 下一分钟开盘退出。达到 11% 即中止，固定计划无法重建恢复试单，不外推收益。",
+    "一分钟数据不能推断秒级延迟、排队或部分成交。年化按输入日历区间，夏普包含空仓日。"
+  ],
+  "results": [
+    {
+      "extraMinutes": 0,
+      "closeDelayMinutes": 0,
+      "complete": true,
+      "filled": 618,
+      "reduced": 131,
+      "limitRejected": 135,
+      "interrupted": 0,
+      "noQuote": 0,
+      "tooSmall": 0,
+      "ties": 0,
+      "equity": 223886.6312176854,
+      "total": 3.477732624353708,
+      "mdd": 0.06528316885679097,
+      "marks": 159662,
+      "fees": 2061.0354032077485,
+      "observedExitReasons": {
+        "止损": 194,
+        "尾盘清仓": 384,
+        "止盈": 39,
+        "跳空止损": 1
+      },
+      "missingHeldMinutes": 2,
+      "gaps": {
+        "2017-03-27 TSLA": 1,
+        "2019-02-26 TSLA": 1
+      },
+      "delays": {
+        "0": 753
+      },
+      "sharpe": 1.947815528207723,
+      "cagr": 0.16182711976385522
+    },
+    {
+      "extraMinutes": 1,
+      "closeDelayMinutes": 0,
+      "complete": true,
+      "filled": 602,
+      "reduced": 148,
+      "limitRejected": 151,
+      "interrupted": 0,
+      "noQuote": 0,
+      "tooSmall": 0,
+      "ties": 0,
+      "equity": 197037.80009057664,
+      "total": 2.9407560018115326,
+      "mdd": 0.06566873529099826,
+      "marks": 155193,
+      "fees": 2042.8844651009088,
+      "observedExitReasons": {
+        "止损": 194,
+        "尾盘清仓": 372,
+        "止盈": 35,
+        "跳空止损": 1
+      },
+      "missingHeldMinutes": 1,
+      "gaps": {
+        "2017-03-27 TSLA": 1
+      },
+      "delays": {
+        "1": 753
+      },
+      "sharpe": 1.838266772749163,
+      "cagr": 0.1470718103052826
+    },
+    {
+      "extraMinutes": 2,
+      "closeDelayMinutes": 0,
+      "complete": true,
+      "filled": 585,
+      "reduced": 83,
+      "limitRejected": 168,
+      "interrupted": 0,
+      "noQuote": 0,
+      "tooSmall": 0,
+      "ties": 0,
+      "equity": 204870.24934380705,
+      "total": 3.097404986876141,
+      "mdd": 0.059401534147131674,
+      "marks": 149878,
+      "fees": 2093.023113863502,
+      "observedExitReasons": {
+        "止损": 188,
+        "尾盘清仓": 360,
+        "止盈": 37
+      },
+      "missingHeldMinutes": 2,
+      "gaps": {
+        "2017-03-27 TSLA": 1,
+        "2019-02-26 TSLA": 1
+      },
+      "delays": {
+        "2": 753
+      },
+      "sharpe": 1.849980844299469,
+      "cagr": 0.15155442817949516
+    },
+    {
+      "extraMinutes": 5,
+      "closeDelayMinutes": 0,
+      "complete": true,
+      "filled": 569,
+      "reduced": 117,
+      "limitRejected": 184,
+      "interrupted": 0,
+      "noQuote": 0,
+      "tooSmall": 0,
+      "ties": 0,
+      "equity": 188271.44098676322,
+      "total": 2.7654288197352646,
+      "mdd": 0.06969495104679535,
+      "marks": 144445,
+      "fees": 1701.7471478696696,
+      "observedExitReasons": {
+        "止损": 181,
+        "尾盘清仓": 352,
+        "止盈": 36
+      },
+      "missingHeldMinutes": 2,
+      "gaps": {
+        "2017-03-27 TSLA": 1,
+        "2019-02-26 TSLA": 1
+      },
+      "delays": {
+        "5": 753
+      },
+      "sharpe": 1.8168934644780617,
+      "cagr": 0.14186040321955629
+    },
+    {
+      "extraMinutes": null,
+      "closeDelayMinutes": 0,
+      "complete": true,
+      "networkModel": "mixed",
+      "filled": 603,
+      "reduced": 141,
+      "limitRejected": 124,
+      "interrupted": 26,
+      "noQuote": 0,
+      "tooSmall": 0,
+      "ties": 0,
+      "equity": 207017.7751870731,
+      "total": 3.1403555037414623,
+      "mdd": 0.06438447632385369,
+      "marks": 156261,
+      "fees": 1928.5494650550909,
+      "observedExitReasons": {
+        "止损": 189,
+        "尾盘清仓": 376,
+        "止盈": 37,
+        "跳空止损": 1
+      },
+      "missingHeldMinutes": 2,
+      "gaps": {
+        "2017-03-27 TSLA": 1,
+        "2019-02-26 TSLA": 1
+      },
+      "delays": {
+        "0": 678,
+        "1": 30,
+        "2": 15,
+        "5": 4
+      },
+      "sharpe": 1.895609975658277,
+      "cagr": 0.152756532754593
+    },
+    {
+      "extraMinutes": 0,
+      "closeDelayMinutes": 1,
+      "complete": true,
+      "filled": 618,
+      "reduced": 142,
+      "limitRejected": 135,
+      "interrupted": 0,
+      "noQuote": 0,
+      "tooSmall": 0,
+      "ties": 0,
+      "equity": 228987.44004797022,
+      "total": 3.579748800959404,
+      "mdd": 0.06994291116249429,
+      "marks": 160045,
+      "fees": 2068.335407340889,
+      "observedExitReasons": {
+        "止损": 195,
+        "尾盘清仓": 383,
+        "止盈": 39,
+        "跳空止损": 1
+      },
+      "missingHeldMinutes": 2,
+      "gaps": {
+        "2017-03-27 TSLA": 1,
+        "2019-02-26 TSLA": 1
+      },
+      "delays": {
+        "0": 753
+      },
+      "sharpe": 1.9792897411576884,
+      "cagr": 0.1644487958457197
+    },
+    {
+      "extraMinutes": null,
+      "closeDelayMinutes": 0,
+      "complete": true,
+      "networkModel": "outage",
+      "filled": 599,
+      "reduced": 136,
+      "limitRejected": 128,
+      "interrupted": 26,
+      "noQuote": 0,
+      "tooSmall": 0,
+      "ties": 0,
+      "equity": 204301.36830985075,
+      "total": 3.0860273661970146,
+      "mdd": 0.06480047744008921,
+      "marks": 155452,
+      "fees": 1922.5915446476383,
+      "observedExitReasons": {
+        "止损": 187,
+        "尾盘清仓": 375,
+        "止盈": 36,
+        "跳空止损": 1
+      },
+      "missingHeldMinutes": 2,
+      "gaps": {
+        "2017-03-27 TSLA": 1,
+        "2019-02-26 TSLA": 1
+      },
+      "delays": {
+        "0": 727
+      },
+      "sharpe": 1.8796464473011043,
+      "cagr": 0.15123409028174462
+    }
+  ],
+  "plansSha256": "4cdaf093d11cc2ad59f3d21546d971df00abe4ca0afb9fdfeafd8b31403211e5"
+}

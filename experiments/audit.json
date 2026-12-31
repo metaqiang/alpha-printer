@@ -1,0 +1,402 @@
+{
+  "method": [
+    "只检验固定参数，不从结果选择标的。reduced_common 剔除有缺漏的股票，仍沿用全池共同日。",
+    "reduced_restored 使用相同的缩小股票池和相同样本外起止日期，但恢复可用交易日，并更新此前 20 日量比。两个缩小面板均含事后筛选，不代表真实可执行表现。",
+    "commitment 在信号时确定股数，不使用成交时刻开盘价筛除订单或缩量。名义仓位可漂移。零额外延迟仍是假设下根开盘可成交。",
+    "回撤使用收盘或 5 分钟收盘级别。区块重采样按 5 日连续历史收益路径拼接，不重新模拟组合风控和资金约束。两端分位数是条件敏感度，不是未来收益置信区间。",
+    "gap 用 20% 暴露，1% 止损，跳空幅度相对实际成交价，按首个可成交价再扣单边 3 bp 与行业费，做空另计一天 5% 年借券费。合成路径与实际数据分开。",
+    "原始样本有事后选股、缺口日和复权的局限。同源 2026 样本仅可测试操作流程。"
+  ],
+  "gap": [
+    {
+      "side": 1,
+      "gap": 0.05,
+      "stop_fraction": 0.01,
+      "exposure": 0.2,
+      "loss": 0.010061399999999988,
+      "over_target": false,
+      "combined_dd_from_3pct_prior": 0.03975955799999997
+    },
+    {
+      "side": 1,
+      "gap": 0.1,
+      "stop_fraction": 0.01,
+      "exposure": 0.2,
+      "loss": 0.0200582,
+      "over_target": false,
+      "combined_dd_from_3pct_prior": 0.049456454000000094
+    },
+    {
+      "side": 1,
+      "gap": 0.2,
+      "stop_fraction": 0.01,
+      "exposure": 0.2,
+      "loss": 0.040051800000000005,
+      "over_target": false,
+      "combined_dd_from_3pct_prior": 0.068850246
+    },
+    {
+      "side": 1,
+      "gap": 0.3,
+      "stop_fraction": 0.01,
+      "exposure": 0.2,
+      "loss": 0.0600454,
+      "over_target": false,
+      "combined_dd_from_3pct_prior": 0.08824403800000002
+    },
+    {
+      "side": 1,
+      "gap": 0.4,
+      "stop_fraction": 0.01,
+      "exposure": 0.2,
+      "loss": 0.080039,
+      "over_target": false,
+      "combined_dd_from_3pct_prior": 0.10763783000000005
+    },
+    {
+      "side": 1,
+      "gap": 0.5,
+      "stop_fraction": 0.01,
+      "exposure": 0.2,
+      "loss": 0.1000326,
+      "over_target": true,
+      "combined_dd_from_3pct_prior": 0.12703162200000007
+    },
+    {
+      "side": 1,
+      "gap": 0.6,
+      "stop_fraction": 0.01,
+      "exposure": 0.2,
+      "loss": 0.12002619999999999,
+      "over_target": true,
+      "combined_dd_from_3pct_prior": 0.14642541399999998
+    },
+    {
+      "side": -1,
+      "gap": 0.05,
+      "stop_fraction": 0.01,
+      "exposure": 0.2,
+      "loss": 0.010095377777777765,
+      "over_target": false,
+      "combined_dd_from_3pct_prior": 0.03979251644444448
+    },
+    {
+      "side": -1,
+      "gap": 0.1,
+      "stop_fraction": 0.01,
+      "exposure": 0.2,
+      "loss": 0.020098377777777808,
+      "over_target": false,
+      "combined_dd_from_3pct_prior": 0.04949542644444449
+    },
+    {
+      "side": -1,
+      "gap": 0.2,
+      "stop_fraction": 0.01,
+      "exposure": 0.2,
+      "loss": 0.04010437777777778,
+      "over_target": false,
+      "combined_dd_from_3pct_prior": 0.0689012464444444
+    },
+    {
+      "side": -1,
+      "gap": 0.3,
+      "stop_fraction": 0.01,
+      "exposure": 0.2,
+      "loss": 0.06011037777777775,
+      "over_target": false,
+      "combined_dd_from_3pct_prior": 0.08830706644444442
+    },
+    {
+      "side": -1,
+      "gap": 0.4,
+      "stop_fraction": 0.01,
+      "exposure": 0.2,
+      "loss": 0.08011637777777778,
+      "over_target": false,
+      "combined_dd_from_3pct_prior": 0.10771288644444454
+    },
+    {
+      "side": -1,
+      "gap": 0.5,
+      "stop_fraction": 0.01,
+      "exposure": 0.2,
+      "loss": 0.10012237777777777,
+      "over_target": true,
+      "combined_dd_from_3pct_prior": 0.12711870644444445
+    },
+    {
+      "side": -1,
+      "gap": 0.6,
+      "stop_fraction": 0.01,
+      "exposure": 0.2,
+      "loss": 0.12012837777777778,
+      "over_target": true,
+      "combined_dd_from_3pct_prior": 0.14652452644444447
+    }
+  ],
+  "archive": {
+    "key": "archive",
+    "fingerprint": "f1d58f3a70e176b5e0cbada899895909658e9dcc6aa7af0d1871b9376ea046d7",
+    "missing": {
+      "GOOG": [
+        "2021-03-10",
+        "2021-07-29",
+        "2021-08-25",
+        "2021-10-21",
+        "2022-04-07"
+      ]
+    },
+    "full_mkt": {
+      "pnl": -2145.302109288401,
+      "total": -0.04290604218576799,
+      "mdd": 0.0497355875367369,
+      "sharpe": -1.782998679659706,
+      "trades": 284,
+      "win": 0.39436619718309857,
+      "payoff": 1.1794681242730147,
+      "pf": 0.7680257553405676,
+      "expectancy": -7.553880666508419,
+      "fees": 42.96999999999997,
+      "impact": 1106.9471977800772,
+      "days": 275,
+      "active": 205,
+      "start": "2021-09-07",
+      "end": "2022-10-12",
+      "halted": false
+    },
+    "prefix_checks": 11,
+    "bootstrap": {
+      "paths": 2000,
+      "block_days": 5,
+      "seed": 307,
+      "total_p05": -0.07853089615982023,
+      "total_p95": -0.004217606663017293,
+      "close_dd95": 0.08411511722597076,
+      "close_dd_gt10": 0.0085,
+      "five_min_dd95": 0.08526737989971611,
+      "five_min_dd_gt10": 0.0095,
+      "negative_share": 0.9655
+    },
+    "reduced_universe": [
+      "AAPL",
+      "QCOM",
+      "TSLA"
+    ],
+    "reduced_common": {
+      "pnl": -1661.1181275671843,
+      "total": -0.0332223625513437,
+      "mdd": 0.05083281873311163,
+      "sharpe": -1.360671983279009,
+      "trades": 269,
+      "win": 0.4275092936802974,
+      "payoff": 1.0927673901667725,
+      "pf": 0.8160275965531093,
+      "expectancy": -6.175160325528758,
+      "fees": 40.83999999999999,
+      "impact": 1055.0423699473715,
+      "days": 275,
+      "active": 198,
+      "start": "2021-09-07",
+      "end": "2022-10-12",
+      "halted": false
+    },
+    "reduced_restored": {
+      "pnl": -1613.7117259711958,
+      "total": -0.032274234519423906,
+      "mdd": 0.050255410091569974,
+      "sharpe": -1.3257687652221777,
+      "trades": 270,
+      "win": 0.43333333333333335,
+      "payoff": 1.0744018505621207,
+      "pf": 0.8216014151357394,
+      "expectancy": -5.976710096189734,
+      "fees": 41.49999999999999,
+      "impact": 1072.350116523038,
+      "days": 277,
+      "active": 199,
+      "start": "2021-09-07",
+      "end": "2022-10-12",
+      "halted": false
+    },
+    "restored_oos_dates": [
+      "2021-10-21",
+      "2022-04-07"
+    ],
+    "commitment": [
+      {
+        "extra_bars": 0,
+        "pnl": -2145.302109288401,
+        "total": -0.04290604218576799,
+        "mdd": 0.0497355875367369,
+        "sharpe": -1.782998679659706,
+        "trades": 284,
+        "win": 0.39436619718309857,
+        "payoff": 1.1794681242730147,
+        "pf": 0.7680257553405676,
+        "expectancy": -7.553880666508419,
+        "fees": 42.96999999999997,
+        "impact": 1106.9471977800772,
+        "days": 275,
+        "active": 205,
+        "start": "2021-09-07",
+        "end": "2022-10-12",
+        "halted": false,
+        "over_point_five_percent": 0,
+        "max_entry_notional_ratio": 0.1990488571331198
+      },
+      {
+        "extra_bars": 1,
+        "pnl": -792.2159261322013,
+        "total": -0.015844318522644008,
+        "mdd": 0.046182690384798386,
+        "sharpe": -0.5653533379147163,
+        "trades": 276,
+        "win": 0.4384057971014493,
+        "payoff": 1.1798421507615935,
+        "pf": 0.9210380660784051,
+        "expectancy": -2.870347558450242,
+        "fees": 50.64999999999988,
+        "impact": 1312.1916451014154,
+        "days": 275,
+        "active": 205,
+        "start": "2021-09-07",
+        "end": "2022-10-12",
+        "halted": false,
+        "over_point_five_percent": 28,
+        "max_entry_notional_ratio": 0.20013444168955766
+      }
+    ]
+  },
+  "sample": {
+    "key": "sample",
+    "fingerprint": "b24b2e3995957083c3a7be4d7cf752b3335ab0951f161979b87b48a6427587b5",
+    "missing": {
+      "MSFT": [
+        "2026-09-21"
+      ]
+    },
+    "full_mkt": {
+      "pnl": -277.28815970277356,
+      "total": -0.00554576319405542,
+      "mdd": 0.019695285012440666,
+      "sharpe": -0.8825907980387632,
+      "trades": 71,
+      "win": 0.43661971830985913,
+      "payoff": 1.1562696786472306,
+      "pf": 0.8961090009516037,
+      "expectancy": -3.9054670380675844,
+      "fees": 13.44000000000001,
+      "impact": 357.8273637611808,
+      "days": 64,
+      "active": 53,
+      "start": "2026-06-25",
+      "end": "2026-09-25",
+      "halted": false
+    },
+    "prefix_checks": 11,
+    "bootstrap": {
+      "paths": 2000,
+      "block_days": 5,
+      "seed": 307,
+      "total_p05": -0.027416637349452322,
+      "total_p95": 0.009006881858788063,
+      "close_dd95": 0.03096146927566168,
+      "close_dd_gt10": 0.0,
+      "five_min_dd95": 0.032729989458477715,
+      "five_min_dd_gt10": 0.0,
+      "negative_share": 0.799
+    },
+    "reduced_universe": [
+      "AAPL",
+      "AMD",
+      "AVGO",
+      "META",
+      "NVDA",
+      "TSLA"
+    ],
+    "reduced_common": {
+      "pnl": -849.0931289255386,
+      "total": -0.016981862578510754,
+      "mdd": 0.02481472330298029,
+      "sharpe": -2.7133606355119215,
+      "trades": 71,
+      "win": 0.39436619718309857,
+      "payoff": 1.0880475841333515,
+      "pf": 0.7084961012961357,
+      "expectancy": -11.959058153881472,
+      "fees": 13.230000000000011,
+      "impact": 353.1041222979782,
+      "days": 64,
+      "active": 52,
+      "start": "2026-06-25",
+      "end": "2026-09-25",
+      "halted": false
+    },
+    "reduced_restored": {
+      "pnl": -694.3779624379313,
+      "total": -0.013887559248758619,
+      "mdd": 0.02481472330298029,
+      "sharpe": -1.9957034230842,
+      "trades": 73,
+      "win": 0.3972602739726027,
+      "payoff": 1.1629438033662853,
+      "pf": 0.7664856885823244,
+      "expectancy": -9.512026882711965,
+      "fees": 13.600000000000012,
+      "impact": 362.9061024419679,
+      "days": 65,
+      "active": 52,
+      "start": "2026-06-25",
+      "end": "2026-09-25",
+      "halted": false
+    },
+    "restored_oos_dates": [
+      "2026-09-21"
+    ],
+    "commitment": [
+      {
+        "extra_bars": 0,
+        "pnl": -277.28815970277356,
+        "total": -0.00554576319405542,
+        "mdd": 0.019695285012440666,
+        "sharpe": -0.8825907980387632,
+        "trades": 71,
+        "win": 0.43661971830985913,
+        "payoff": 1.1562696786472306,
+        "pf": 0.8961090009516037,
+        "expectancy": -3.9054670380675844,
+        "fees": 13.44000000000001,
+        "impact": 357.8273637611808,
+        "days": 64,
+        "active": 53,
+        "start": "2026-06-25",
+        "end": "2026-09-25",
+        "halted": false,
+        "over_point_five_percent": 0,
+        "max_entry_notional_ratio": 0.1989687224870823
+      },
+      {
+        "extra_bars": 1,
+        "pnl": -111.25852102783392,
+        "total": -0.002225170420556699,
+        "mdd": 0.017609348992525087,
+        "sharpe": -0.3529677069201982,
+        "trades": 67,
+        "win": 0.417910447761194,
+        "payoff": 1.3226926730981476,
+        "pf": 0.9496255088909776,
+        "expectancy": -1.6605749407137254,
+        "fees": 12.860000000000008,
+        "impact": 343.39089371176857,
+        "days": 64,
+        "active": 53,
+        "start": "2026-06-25",
+        "end": "2026-09-25",
+        "halted": false,
+        "over_point_five_percent": 5,
+        "max_entry_notional_ratio": 0.19930435841570582
+      }
+    ]
+  }
+}

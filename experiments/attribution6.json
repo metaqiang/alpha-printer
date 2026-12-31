@@ -1,0 +1,92 @@
+{
+  "source": "3ef22f31caae294811527647cc4a95aa0d1e7ec95a618d33d5867f0a4f023302",
+  "liveApproved": false,
+  "full": {
+    "years": {
+      "2021": {
+        "signals": 29,
+        "discounts": 5,
+        "avoidedLossUSD": 137.12199998170038,
+        "foregoneGainUSD": 211.7530584049907,
+        "netSizeEffectUSD": -74.63105842329028,
+        "accountEffectUSD": -81.14364072959755
+      },
+      "2022": {
+        "signals": 98,
+        "discounts": 22,
+        "avoidedLossUSD": 1140.1305299800094,
+        "foregoneGainUSD": 1161.258184977173,
+        "netSizeEffectUSD": -21.12765499716356,
+        "accountEffectUSD": 371.5392967715813
+      },
+      "2023": {
+        "signals": 105,
+        "discounts": 22,
+        "avoidedLossUSD": 1041.5739537269158,
+        "foregoneGainUSD": 960.4799991299137,
+        "netSizeEffectUSD": 81.09395459700193,
+        "accountEffectUSD": 169.52067866951688
+      },
+      "2024": {
+        "signals": 120,
+        "discounts": 24,
+        "avoidedLossUSD": 1881.4663737405208,
+        "foregoneGainUSD": 1248.0715966231464,
+        "netSizeEffectUSD": 633.3947771173744,
+        "accountEffectUSD": 2103.978918973027
+      },
+      "2025": {
+        "signals": 124,
+        "discounts": 27,
+        "avoidedLossUSD": 3156.760373068415,
+        "foregoneGainUSD": 2904.497464612869,
+        "netSizeEffectUSD": 252.26290845554635,
+        "accountEffectUSD": 762.1804909737629
+      },
+      "2026": {
+        "signals": 74,
+        "discounts": 8,
+        "avoidedLossUSD": 1106.1180187269113,
+        "foregoneGainUSD": 868.0375345177775,
+        "netSizeEffectUSD": 238.08048420913363,
+        "accountEffectUSD": 328.1854389392974
+      }
+    },
+    "all": {
+      "signals": 550,
+      "discounts": 108,
+      "avoidedLossUSD": 8463.171249224473,
+      "foregoneGainUSD": 7354.09783826587,
+      "netSizeEffectUSD": 1109.0734109586024,
+      "accountEffectUSD": 3654.2611835975877
+    }
+  },
+  "confirmation": {
+    "years": {
+      "2025": {
+        "signals": 28,
+        "discounts": 7,
+        "avoidedLossUSD": 211.586643079067,
+        "foregoneGainUSD": 730.5865345032414,
+        "netSizeEffectUSD": -518.9998914241745,
+        "accountEffectUSD": -544.5113116694362
+      },
+      "2026": {
+        "signals": 74,
+        "discounts": 8,
+        "avoidedLossUSD": 675.9707322698976,
+        "foregoneGainUSD": 529.5247718854691,
+        "netSizeEffectUSD": 146.44596038442833,
+        "accountEffectUSD": 147.19796079997826
+      }
+    },
+    "all": {
+      "signals": 102,
+      "discounts": 15,
+      "avoidedLossUSD": 887.5573753489646,
+      "foregoneGainUSD": 1260.1113063887105,
+      "netSizeEffectUSD": -372.5539310397462,
+      "accountEffectUSD": -397.3133508694579
+    }
+  }
+}

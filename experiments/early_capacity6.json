@@ -1,0 +1,515 @@
+{
+  "locked": "7655506460af0f897a119327e15e24c3a863b5480d65ee185db3395c1b954700",
+  "selected": "volume_realized",
+  "liveApproved": false,
+  "first": "2016-02-02",
+  "last": "2021-09-30",
+  "days": 1416,
+  "skipped": 48,
+  "gridDigest": "1d7f24158e1847dc0ee55ea24b73599a03c903f0686460dd0ca3caec8d930258",
+  "cagrDaysPerYear": 365.25,
+  "results": [
+    {
+      "riskPct": 0.2,
+      "notionalPct": 20,
+      "base": {
+        "stop": {
+          "cagr": 0.008539489378715182,
+          "net": 0.04932201198006059,
+          "pnl": 2466.1005990030244,
+          "mdd": 0.026339528059621253,
+          "sharpe": 0.5279917213295903,
+          "count": 650,
+          "shorts": 316,
+          "fees": 385.44785075138634,
+          "slippage": 2191.1942757522197,
+          "rate": 0.5012165450121655,
+          "maxEntryWeight": 0.12753129799590435,
+          "reducedTrades": 0,
+          "dailyHaltSessions": 0,
+          "firstHalt": null,
+          "halted": false,
+          "unknownWhileHeld": [
+            {
+              "day": "2016-02-22",
+              "symbol": "NVDA",
+              "side": 1,
+              "opened": "2016-02-22 10:05",
+              "gapStarts": "10:30",
+              "settlement": "stop",
+              "firstObservedAgain": "11:10"
+            }
+          ],
+          "meetsBoth": false
+        },
+        "target": {
+          "cagr": 0.009224854858675302,
+          "net": 0.05336578125023239,
+          "pnl": 2668.2890625116197,
+          "mdd": 0.02631295570157066,
+          "sharpe": 0.5691479914031561,
+          "count": 650,
+          "shorts": 316,
+          "fees": 386.59797832054073,
+          "slippage": 2198.9327436155863,
+          "rate": 0.5075425790754258,
+          "maxEntryWeight": 0.12762397199391798,
+          "reducedTrades": 0,
+          "dailyHaltSessions": 0,
+          "firstHalt": null,
+          "halted": false,
+          "unknownWhileHeld": [
+            {
+              "day": "2016-02-22",
+              "symbol": "NVDA",
+              "side": 1,
+              "opened": "2016-02-22 10:05",
+              "gapStarts": "10:30",
+              "settlement": "target",
+              "firstObservedAgain": "11:10"
+            }
+          ],
+          "meetsBoth": false
+        }
+      },
+      "double": {
+        "stop": {
+          "cagr": 0.0026481661807844503,
+          "net": 0.015086437790057028,
+          "pnl": 754.3218895028476,
+          "mdd": 0.02844772967157938,
+          "sharpe": 0.17768733970429382,
+          "count": 638,
+          "shorts": 311,
+          "fees": 359.68319409074013,
+          "slippage": 4073.652199249512,
+          "rate": 0.47250608272506084,
+          "maxEntryWeight": 0.12277423640301367,
+          "reducedTrades": 0,
+          "dailyHaltSessions": 0,
+          "firstHalt": null,
+          "halted": false,
+          "unknownWhileHeld": [
+            {
+              "day": "2016-02-22",
+              "symbol": "NVDA",
+              "side": 1,
+              "opened": "2016-02-22 10:05",
+              "gapStarts": "10:30",
+              "settlement": "stop",
+              "firstObservedAgain": "11:10"
+            }
+          ],
+          "meetsBoth": false
+        },
+        "target": {
+          "cagr": 0.003325868934931142,
+          "net": 0.018977232197634475,
+          "pnl": 948.8616098817292,
+          "mdd": 0.02848689359860146,
+          "sharpe": 0.220787609559754,
+          "count": 638,
+          "shorts": 311,
+          "fees": 360.98934882927676,
+          "slippage": 4089.1083398112983,
+          "rate": 0.4778588807785888,
+          "maxEntryWeight": 0.12291589946873882,
+          "reducedTrades": 0,
+          "dailyHaltSessions": 0,
+          "firstHalt": null,
+          "halted": false,
+          "unknownWhileHeld": [
+            {
+              "day": "2016-02-22",
+              "symbol": "NVDA",
+              "side": 1,
+              "opened": "2016-02-22 10:05",
+              "gapStarts": "10:30",
+              "settlement": "target",
+              "firstObservedAgain": "11:10"
+            }
+          ],
+          "meetsBoth": false
+        }
+      }
+    },
+    {
+      "riskPct": 0.6,
+      "notionalPct": 50,
+      "base": {
+        "stop": {
+          "cagr": 0.0033219426561219567,
+          "net": 0.018954655524001662,
+          "pnl": 947.7327762000787,
+          "mdd": 0.06015598295529101,
+          "sharpe": 0.1266509635896488,
+          "count": 308,
+          "shorts": 164,
+          "fees": 559.0500474659733,
+          "slippage": 2747.9350712565174,
+          "rate": 0.20583941605839415,
+          "maxEntryWeight": 0.3829354733530855,
+          "reducedTrades": 83,
+          "dailyHaltSessions": 0,
+          "firstHalt": "2018-08-31",
+          "halted": true,
+          "unknownWhileHeld": [
+            {
+              "day": "2016-02-22",
+              "symbol": "NVDA",
+              "side": 1,
+              "opened": "2016-02-22 10:05",
+              "gapStarts": "10:30",
+              "settlement": "stop",
+              "firstObservedAgain": "11:10"
+            }
+          ],
+          "meetsBoth": false
+        },
+        "target": {
+          "cagr": 0.0053756991661313425,
+          "net": 0.03082043312274596,
+          "pnl": 1541.0216561372945,
+          "mdd": 0.06014048275354622,
+          "sharpe": 0.19506390173254723,
+          "count": 308,
+          "shorts": 164,
+          "fees": 565.1695331900635,
+          "slippage": 2779.2011856001564,
+          "rate": 0.2121654501216545,
+          "maxEntryWeight": 0.3829127665681787,
+          "reducedTrades": 83,
+          "dailyHaltSessions": 0,
+          "firstHalt": "2018-08-31",
+          "halted": true,
+          "unknownWhileHeld": [
+            {
+              "day": "2016-02-22",
+              "symbol": "NVDA",
+              "side": 1,
+              "opened": "2016-02-22 10:05",
+              "gapStarts": "10:30",
+              "settlement": "target",
+              "firstObservedAgain": "11:10"
+            }
+          ],
+          "meetsBoth": false
+        }
+      },
+      "double": {
+        "stop": {
+          "cagr": -0.001810816512792579,
+          "net": -0.010209437776951047,
+          "pnl": -510.4718888475545,
+          "mdd": 0.0602050984254926,
+          "sharpe": -0.05162915754265761,
+          "count": 305,
+          "shorts": 163,
+          "fees": 503.20172111164976,
+          "slippage": 4936.093943795962,
+          "rate": 0.20194647201946472,
+          "maxEntryWeight": 0.3689780436716801,
+          "reducedTrades": 101,
+          "dailyHaltSessions": 0,
+          "firstHalt": "2018-08-31",
+          "halted": true,
+          "unknownWhileHeld": [
+            {
+              "day": "2016-02-22",
+              "symbol": "NVDA",
+              "side": 1,
+              "opened": "2016-02-22 10:05",
+              "gapStarts": "10:30",
+              "settlement": "stop",
+              "firstObservedAgain": "11:10"
+            }
+          ],
+          "meetsBoth": false
+        },
+        "target": {
+          "cagr": 0.00016023509777274292,
+          "net": 0.0009075700780842855,
+          "pnl": 45.378503904212266,
+          "mdd": 0.060207307433326696,
+          "sharpe": 0.019721972328949854,
+          "count": 305,
+          "shorts": 163,
+          "fees": 508.7208626425873,
+          "slippage": 4990.592257076799,
+          "rate": 0.20827250608272507,
+          "maxEntryWeight": 0.3689939807203874,
+          "reducedTrades": 101,
+          "dailyHaltSessions": 0,
+          "firstHalt": "2018-08-31",
+          "halted": true,
+          "unknownWhileHeld": [
+            {
+              "day": "2016-02-22",
+              "symbol": "NVDA",
+              "side": 1,
+              "opened": "2016-02-22 10:05",
+              "gapStarts": "10:30",
+              "settlement": "target",
+              "firstObservedAgain": "11:10"
+            }
+          ],
+          "meetsBoth": false
+        }
+      }
+    },
+    {
+      "riskPct": 0.8,
+      "notionalPct": 65,
+      "base": {
+        "stop": {
+          "cagr": 0.004718677863565057,
+          "net": 0.027012118113441064,
+          "pnl": 1350.605905672055,
+          "mdd": 0.06117129919599962,
+          "sharpe": 0.14527115763988202,
+          "count": 306,
+          "shorts": 163,
+          "fees": 675.0427248605347,
+          "slippage": 3345.203088901405,
+          "rate": 0.21070559610705597,
+          "maxEntryWeight": 0.5105629259506586,
+          "reducedTrades": 125,
+          "dailyHaltSessions": 11,
+          "firstHalt": "2018-08-27",
+          "halted": true,
+          "unknownWhileHeld": [
+            {
+              "day": "2016-02-22",
+              "symbol": "NVDA",
+              "side": 1,
+              "opened": "2016-02-22 10:05",
+              "gapStarts": "10:30",
+              "settlement": "stop",
+              "firstObservedAgain": "11:10"
+            }
+          ],
+          "meetsBoth": false
+        },
+        "target": {
+          "cagr": 0.0074688280325265755,
+          "net": 0.04303051916956124,
+          "pnl": 2151.525958478065,
+          "mdd": 0.06110309052625129,
+          "sharpe": 0.21817400095186232,
+          "count": 306,
+          "shorts": 163,
+          "fees": 685.2545898998984,
+          "slippage": 3396.1829457146987,
+          "rate": 0.2170316301703163,
+          "maxEntryWeight": 0.5106400379667139,
+          "reducedTrades": 125,
+          "dailyHaltSessions": 11,
+          "firstHalt": "2018-08-27",
+          "halted": true,
+          "unknownWhileHeld": [
+            {
+              "day": "2016-02-22",
+              "symbol": "NVDA",
+              "side": 1,
+              "opened": "2016-02-22 10:05",
+              "gapStarts": "10:30",
+              "settlement": "target",
+              "firstObservedAgain": "11:10"
+            }
+          ],
+          "meetsBoth": false
+        }
+      },
+      "double": {
+        "stop": {
+          "cagr": 0.0003413399168485931,
+          "net": 0.0019341624056041784,
+          "pnl": 96.70812028020737,
+          "mdd": 0.06017458539169174,
+          "sharpe": 0.026634058141186148,
+          "count": 200,
+          "shorts": 103,
+          "fees": 469.16345445778927,
+          "slippage": 4572.975226381338,
+          "rate": 0.11824817518248175,
+          "maxEntryWeight": 0.49184403920568276,
+          "reducedTrades": 45,
+          "dailyHaltSessions": 7,
+          "firstHalt": "2017-09-15",
+          "halted": true,
+          "unknownWhileHeld": [
+            {
+              "day": "2016-02-22",
+              "symbol": "NVDA",
+              "side": 1,
+              "opened": "2016-02-22 10:05",
+              "gapStarts": "10:30",
+              "settlement": "stop",
+              "firstObservedAgain": "11:10"
+            }
+          ],
+          "meetsBoth": false
+        },
+        "target": {
+          "cagr": 0.0029687930133444063,
+          "net": 0.016925677603145672,
+          "pnl": 846.2838801572798,
+          "mdd": 0.060157660944749614,
+          "sharpe": 0.11006111012909885,
+          "count": 200,
+          "shorts": 103,
+          "fees": 475.7345478322736,
+          "slippage": 4638.92017467273,
+          "rate": 0.1245742092457421,
+          "maxEntryWeight": 0.4919415923168478,
+          "reducedTrades": 45,
+          "dailyHaltSessions": 7,
+          "firstHalt": "2017-09-15",
+          "halted": true,
+          "unknownWhileHeld": [
+            {
+              "day": "2016-02-22",
+              "symbol": "NVDA",
+              "side": 1,
+              "opened": "2016-02-22 10:05",
+              "gapStarts": "10:30",
+              "settlement": "target",
+              "firstObservedAgain": "11:10"
+            }
+          ],
+          "meetsBoth": false
+        }
+      }
+    },
+    {
+      "riskPct": 1.0,
+      "notionalPct": 80,
+      "base": {
+        "stop": {
+          "cagr": 0.008426229389191908,
+          "net": 0.048654991729096375,
+          "pnl": 2432.749586454818,
+          "mdd": 0.0601833480049786,
+          "sharpe": 0.23094252103448265,
+          "count": 225,
+          "shorts": 118,
+          "fees": 635.9687260352304,
+          "slippage": 3164.4830796496826,
+          "rate": 0.13819951338199513,
+          "maxEntryWeight": 0.6375010398854364,
+          "reducedTrades": 83,
+          "dailyHaltSessions": 30,
+          "firstHalt": "2017-11-17",
+          "halted": true,
+          "unknownWhileHeld": [
+            {
+              "day": "2016-02-22",
+              "symbol": "NVDA",
+              "side": 1,
+              "opened": "2016-02-22 10:05",
+              "gapStarts": "10:30",
+              "settlement": "stop",
+              "firstObservedAgain": "11:10"
+            }
+          ],
+          "meetsBoth": false
+        },
+        "target": {
+          "cagr": 0.013874368012871008,
+          "net": 0.08113885607928961,
+          "pnl": 4056.9428039644845,
+          "mdd": 0.06016342787025086,
+          "sharpe": 0.3559421059620869,
+          "count": 225,
+          "shorts": 118,
+          "fees": 674.6017658775266,
+          "slippage": 3342.6499024976115,
+          "rate": 0.145985401459854,
+          "maxEntryWeight": 0.6373068955466423,
+          "reducedTrades": 73,
+          "dailyHaltSessions": 31,
+          "firstHalt": "2017-11-17",
+          "halted": true,
+          "unknownWhileHeld": [
+            {
+              "day": "2016-02-22",
+              "symbol": "NVDA",
+              "side": 1,
+              "opened": "2016-02-22 10:05",
+              "gapStarts": "10:30",
+              "settlement": "target",
+              "firstObservedAgain": "11:10"
+            }
+          ],
+          "meetsBoth": false
+        }
+      },
+      "double": {
+        "stop": {
+          "cagr": -0.009265083069106117,
+          "net": -0.05133758466241056,
+          "pnl": -2566.879233120526,
+          "mdd": 0.06091569417294729,
+          "sharpe": -0.5787444393376856,
+          "count": 49,
+          "shorts": 27,
+          "fees": 137.2779608863449,
+          "slippage": 1060.2078078029863,
+          "rate": 0.020437956204379562,
+          "maxEntryWeight": 0.6130234725562145,
+          "reducedTrades": 27,
+          "dailyHaltSessions": 5,
+          "firstHalt": "2016-06-22",
+          "halted": true,
+          "unknownWhileHeld": [
+            {
+              "day": "2016-02-22",
+              "symbol": "NVDA",
+              "side": 1,
+              "opened": "2016-02-22 10:05",
+              "gapStarts": "10:30",
+              "settlement": "stop",
+              "firstObservedAgain": "11:10"
+            }
+          ],
+          "meetsBoth": false
+        },
+        "target": {
+          "cagr": 0.006047196626127738,
+          "net": 0.034724663848756165,
+          "pnl": 1736.2331924378086,
+          "mdd": 0.06029731850083342,
+          "sharpe": 0.17635781703731596,
+          "count": 196,
+          "shorts": 101,
+          "fees": 577.2189807963168,
+          "slippage": 5621.306353044394,
+          "rate": 0.12603406326034064,
+          "maxEntryWeight": 0.6139473805926765,
+          "reducedTrades": 50,
+          "dailyHaltSessions": 29,
+          "firstHalt": "2017-09-05",
+          "halted": true,
+          "unknownWhileHeld": [
+            {
+              "day": "2016-02-22",
+              "symbol": "NVDA",
+              "side": 1,
+              "opened": "2016-02-22 10:05",
+              "gapStarts": "10:30",
+              "settlement": "target",
+              "firstObservedAgain": "11:10"
+            }
+          ],
+          "meetsBoth": false
+        }
+      }
+    }
+  ],
+  "assumptions": [
+    "Capacity sensitivity only, using the six stocks selected with later history.",
+    "Risk and nominal limits are percentages of NAV. Volume and volatility scale risk before sizing.",
+    "Keep all calendar days after a permanent risk halt. CAGR uses inclusive elapsed calendar days.",
+    "The unresolved 2016-02-22 NVDA position is settled hypothetically at the stop or target with costs. Neither case bounds actual execution."
+  ]
+}

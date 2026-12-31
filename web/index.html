@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Alpha Printer · 美股模拟交易</title>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<header><div class="wrap top">
+<div class="brand"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#142c31"/><path d="M6 26 16 8h5l10 18h-5L18.5 12 11 26Z" fill="#fff"/><path d="m16 21 5-2 3 5-11 2Z" fill="#61e8be"/></svg>Alpha Printer</div>
+<nav id="nav"><button data-page="desk" class="on">模拟交易</button><button data-page="signals">选股与信号</button><button data-page="lab">回测验证</button><button data-page="risk">风控与接管</button></nav>
+<div class="locked"><span data-icon="lock"></span> 实盘未连接</div><button id="theme" aria-label="切换明暗主题" title="切换明暗主题"></button>
+</div></header>
+<main class="wrap">
+<div class="heading"><div><h1 id="title">模拟交易</h1><div class="muted" id="subtitle"></div></div>
+<div class="tools"><select id="dataset" aria-label="切换历史样本"></select><button id="settings"><span data-icon="settings"></span> 参数设置</button></div></div>
+<div id="alert" class="alert" hidden></div>
+<section id="desk">
+<div class="layout">
+<article class="account">
+<div class="row"><div class="muted" id="navLabel">账户净值 · USD</div><div class="tabs" id="period"><button data-period="day">当日</button><button data-period="week">5 日</button><button data-period="all" class="on">全部</button></div></div>
+<div class="money"><h2 id="equity"></h2><b id="profit"></b></div>
+<div id="accountCaption" class="muted"></div><div id="plot" class="chart"><canvas id="line" aria-label="账户净值曲线"></canvas><div class="tip" hidden></div></div>
+<div class="metrics" id="accountStats"></div>
+</article>
+<article class="control">
+<div class="row"><h3><span data-icon="play"></span> 回放控制</h3><span id="status" class="pill"></span></div>
+<div class="clock"><small>美东模拟时间</small><div id="time"></div><div class="row muted"><span id="days"></span><span id="progress"></span></div><div class="bar"><i id="bar"></i></div></div>
+<div class="row"><label>执行模式</label><div class="tabs" id="mode"><button data-mode="auto">自动模拟</button><button data-mode="manual">手动跟单</button></div></div>
+<div class="row"><label for="speed">回放速度</label><select id="speed"><option value="1">5 分钟 / 秒</option><option value="4" selected>20 分钟 / 秒</option><option value="12">1 小时 / 秒</option><option value="39">半日 / 秒</option><option value="156">2 日 / 秒</option></select></div>
+<div class="row" id="filterRow"><label for="selection">选股策略</label><select id="selection"><option value="research">区间突破 · 研究</option><option value="strict">严格滚动筛选</option></select></div>
+<div class="row"><label>初始资金</label><strong id="seed"></strong></div>
+<div class="actions"><button class="main" id="start"></button><button id="reset" title="重置模拟账户" aria-label="重置模拟账户"><span data-icon="reset"></span></button></div>
+<div class="actions small"><button id="step">前进 5 分钟</button><button id="jump">跳至下一信号 <span data-icon="next"></span></button></div>
+</article></div>
+<div id="intent" hidden></div>
+<div class="layout lower">
+<article class="noedge">
+<div class="row"><h3 id="accountTitle">持仓与成交</h3><button class="link" id="export"><span data-icon="down"></span> 导出成交</button></div>
+<div id="position"></div>
+<div class="scroll"><table><thead><tr><th>美东时间</th><th>股票</th><th>操作</th><th>股数</th><th>成交价</th><th>已实现盈亏</th><th>原因</th></tr></thead><tbody id="trades"></tbody></table></div>
+</article>
+<article class="noedge"><div class="row"><h3>股票扫描</h3><button data-go="signals" class="link">看信号 <span data-icon="right"></span></button></div>
+<div id="scan"></div><div id="note" class="strip"></div></article>
+</div>
+</section>
+<section id="signals" hidden>
+<div class="signalGrid">
+<article class="noedge"><div class="row"><h3>美股观察池</h3><button class="link" id="import"><span data-icon="plus"></span> 导入 CSV</button></div>
+<input type="file" id="files" multiple accept=".csv" hidden>
+<div id="watch"></div>
+<div class="strip" id="watchExplain"></div><p class="tiny">文件名用股票代码，如 MU.csv。含时区的 5 分钟开盘时间，至少 25 个共同完整交易日。数据仅在本页内存中处理。<br><button class="link" id="schema">查看格式与支持的代码 →</button></p></article>
+<article>
+<div class="row wraprow"><h3 id="chartTitle"></h3><div class="tools compact"><button id="prev" aria-label="上个交易日">‹</button><select id="date" aria-label="选择复盘日期"></select><button id="next" aria-label="下个交易日">›</button></div></div>
+<div class="row wraprow"><div id="ohlc" class="muted"></div><button class="link" id="find">下一个有信号的交易日 →</button></div>
+<div class="chart candle"><canvas id="price" aria-label="股价、入场和出场标记"></canvas><div class="tip" hidden></div></div>
+<div class="legend"><span class="green">▲ 买入或回补</span><span class="red">▼ 卖出或卖空</span><span>┄ 早盘区间</span><span>5 分钟 · 美东时间</span></div>
+<div id="signalInfo" class="strip"></div>
+</article></div>
+<article class="below"><div class="row wraprow"><h3>本次模拟的选股范围</h3><div class="tools"><button id="all">自动选股</button><button class="main" id="applyPool">应用自选范围</button></div></div>
+<div id="pool"></div><p id="poolTip"></p></article>
+</section>
+<section id="lab" hidden>
+<article>
+<div class="row wraprow"><h3>样本外表现</h3><span class="pill bad">未获实盘准入</span></div>
+<div id="labSummary" class="metrics wide"></div>
+<div class="chart labchart"><canvas id="labline" aria-label="样本外资金和回撤"></canvas><div class="tip" hidden></div></div>
+<div class="row wraprow"><span id="labNote" class="muted"></span><button class="link" id="labExport">导出逐笔明细 <span data-icon="down"></span></button></div>
+</article>
+<article id="alternatives" class="below" hidden></article>
+<article class="below"><div class="row wraprow"><h3>稳健性验证</h3><div class="tabs" id="panels"><button class="on" data-panel="scenarios">成本与延迟</button><button data-panel="blocks">分段检验</button><button data-panel="symbols">分股检验</button></div></div>
+<div class="scroll"><table id="matrix"></table></div><p id="explain"></p></article>
+<div class="twocol below"><article><h3>回撤压力测试</h3><div id="boot"></div></article><article><h3>交易准入检查</h3><div id="checks"></div></article></div>
+</section>
+<section id="risk" hidden>
+<div class="twocol"><article><div class="row"><h3>模拟账户风控</h3><span class="pill" id="guard"></span></div><div id="limits"></div>
+<div class="actions"><button id="freeze"></button><button class="danger" id="exit">下一根平仓</button></div><p>停止开仓会取消未成交计划。持仓的保护性退出继续生效，暂停时钟则停止整个回放。</p></article>
+<article><div class="row"><h3>接口故障演练</h3><span class="pill">仅本地</span></div>
+<p>模拟下单发出后，券商回报超时。系统会冻结回放，阻止重复跟单。先在券商端核对当日委托、逐笔成交、实际持仓及保护单。</p>
+<div id="drill"></div><p>部分成交、仍在排队、撤单未确认或查无记录时，继续冻结。核对按钮仅演练两种终态，不会查询或改变真实委托。</p>
+</article></div>
+<article class="below"><div class="row"><h3>执行链路</h3><span class="pill">Charles Schwab · 规划接入</span></div><div class="pipeline"><div>美股行情<small>完整 5 分钟线</small></div><div>信号筛选<small>区间 · 量比 · 广度</small></div><div>独立风控<small>仓位 · 回撤 · 暂停</small></div><div>订单执行<small>模拟或人工确认</small></div><div>成交对账<small>实盘尚未接入</small></div></div>
+<p>实盘设计采用嘉信 Trader API。自动交易和手动入口共享订单与持仓状态。若接口失效，在嘉信官网或 App 核实是否已成交，未确认前禁止补单。重新授权、核对持仓和未结单后，才能手动恢复。</p>
+<div class="tools"><a href="https://developer.schwab.com/products/trader-api--individual" rel="noopener noreferrer" target="_blank">嘉信开发者门户 ↗</a><a href="https://www.schwab.com/" rel="noopener noreferrer" target="_blank">嘉信官网 ↗</a></div></article>
+<article class="below"><h3>操作记录</h3><div class="scroll" id="audit"></div></article>
+</section>
+<footer><span id="source"></span><span>本地模拟 · 计价 USD · 无真实委托</span></footer>
+</main>
+<dialog id="schemaModal"><div class="row"><h3>导入美股 5 分钟线</h3><button id="dismiss" aria-label="关闭导入说明">×</button></div><p>选择一份或多份 UTF-8 无引号 CSV，总大小不超过 32 MiB。文件用股票代码命名。时间戳为开盘时刻，使用纽约时间并注明时区，也可用 UTC。</p><pre>timestamp,open,high,low,close,volume
+2026-06-01T09:30:00-04:00,100,102,99,101,45000</pre><p>常规盘每天 78 根，按完整交易日交集对齐。示例只说明格式。请自行核实证券身份与行情授权。</p><p id="allowed"></p></dialog>
+<dialog id="params"><form id="form"><div class="row"><h3>模拟参数</h3><button type="button" id="close" aria-label="关闭">×</button></div>
+<div class="fields">
+<label>初始资金（美元）<input name="capital" type="number" min="1000" max="10000000" step="1" required></label>
+<label>单笔风险预算（%）<input name="risk" type="number" min="0.01" max="0.25" step="0.01" required></label>
+<label>单边滑点及半价差（bp）<input name="slip" type="number" min="0" max="100" step=".1" required></label>
+<label>每单佣金（美元）<input name="commission" type="number" min="0" max="50" step=".01" required></label>
+<label>借券年费估计（%）<input name="borrow" type="number" min="0" max="300" step=".1" required></label>
+<label>额外入场延迟<select name="delay"><option value="0">无 · 次根开盘</option><option value="1">5 分钟</option><option value="2">10 分钟</option></select></label>
+</div><label class="check"><input name="short" type="checkbox"> 启用模拟做空</label>
+<p>默认单边 3 bp（0.03%），卖出另计行业费估算。空单按一天借券费估算，未核实券源。每次只持一只，按信号价预留 0.5% 后规划 20% 仓位。空头跳空可能超出这一比例。</p>
+<div class="actions"><button id="defaults" type="button">还原默认值</button><button class="main">应用并重置模拟</button></div>
+</form></dialog>
+<div id="toast" role="status" hidden></div>
+<script id="data" type="application/json">/*PAYLOAD*/</script>
+<script>/*CODE*/</script>
+</body></html>

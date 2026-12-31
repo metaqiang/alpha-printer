@@ -1,0 +1,46 @@
+{
+  "AAPL": {
+    "file": "AAPL.parquet",
+    "sha256": "fa19ea70396264aaa04c2757a98dad07bd9602c78a412283b4a8f76aac931990",
+    "source": "https://huggingface.co/datasets/Liangzhi-Li/quant-papers-vs-baselines-data/tree/79458172fb5190d72ab539e658e428c6810772f7/r3_data/us_min",
+    "minutes": 504030,
+    "five_minute_bars": 100806,
+    "sparse_groups": 0,
+    "first": "2021-08-02 09:30:00-04:00",
+    "last": "2026-09-30 15:55:00-04:00",
+    "min_minutes": 5
+  },
+  "MU": {
+    "file": "MU.parquet",
+    "sha256": "f406eacf220239ee454d5f2f663bbc144f4b2f5aa909678de0e5ce1e716009b6",
+    "source": "https://huggingface.co/datasets/Liangzhi-Li/quant-papers-vs-baselines-data/tree/79458172fb5190d72ab539e658e428c6810772f7/r3_data/us_min",
+    "minutes": 504030,
+    "five_minute_bars": 100806,
+    "sparse_groups": 0,
+    "first": "2021-08-02 09:30:00-04:00",
+    "last": "2026-09-30 15:55:00-04:00",
+    "min_minutes": 5
+  },
+  "NVDA": {
+    "file": "NVDA.parquet",
+    "sha256": "4a9b2a1442eb19119a8e1011b160909bf38b5b15a6e94548487981fb8d955d51",
+    "source": "https://huggingface.co/datasets/Liangzhi-Li/quant-papers-vs-baselines-data/tree/79458172fb5190d72ab539e658e428c6810772f7/r3_data/us_min",
+    "minutes": 504030,
+    "five_minute_bars": 100806,
+    "sparse_groups": 0,
+    "first": "2021-08-02 09:30:00-04:00",
+    "last": "2026-09-30 15:55:00-04:00",
+    "min_minutes": 5
+  },
+  "TSLA": {
+    "file": "TSLA.parquet",
+    "sha256": "77389892eb200a85a54c9a3504c349ed69fde4b3f489211e5fe7313c9c405468",
+    "source": "https://huggingface.co/datasets/Liangzhi-Li/quant-papers-vs-baselines-data/tree/79458172fb5190d72ab539e658e428c6810772f7/r3_data/us_min",
+    "minutes": 504030,
+    "five_minute_bars": 100806,
+    "sparse_groups": 0,
+    "first": "2021-08-02 09:30:00-04:00",
+    "last": "2026-09-30 15:55:00-04:00",
+    "min_minutes": 5
+  }
+}

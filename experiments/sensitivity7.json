@@ -1,0 +1,481 @@
+{
+  "model": "openingFlowFusion",
+  "data": "a5cd58fd46acea7c13915c479723d3c52b6ab0a6dfe77fe6d36ff0e3d65222ce",
+  "selection": false,
+  "scenarios": {
+    "all": {
+      "config": {
+        "capital": 50000,
+        "slip": 3,
+        "commission": 0,
+        "risk": 0.9,
+        "short": true,
+        "borrow": 5,
+        "delay": 1,
+        "symbols": [
+          "AAPL",
+          "AMD",
+          "INTC",
+          "MSFT",
+          "NVDA",
+          "TSLA"
+        ]
+      },
+      "stats": {
+        "pnl": 41251.72334427401,
+        "total": 0.8250344668854803,
+        "mdd": 0.0791076305524635,
+        "sharpe": 1.677604909264217,
+        "trades": 550,
+        "win": 0.5236363636363637,
+        "payoff": 1.3018020500112573,
+        "pf": 1.4309885129894737,
+        "expectancy": 75.00313335322515,
+        "fees": 1528.0705381108396,
+        "impact": 10532.580871810187,
+        "days": 1244,
+        "active": 550,
+        "start": "2021-10-01",
+        "end": "2026-09-30",
+        "halted": false,
+        "pauses": 0,
+        "probes": 0,
+        "cagr": 0.12785745404634863
+      },
+      "rate14": 0.6034197462768891,
+      "pathSha256": "a2e15adc59f548fd55456cf684d20ceb0488065e4946f91d414755875e098d38",
+      "targets": {
+        "threshold": 0.1,
+        "calendar": {
+          "count": 4,
+          "met": 4,
+          "excluded": 0,
+          "rate": 1.0
+        },
+        "rolling": {
+          "count": 1462,
+          "met": 1123,
+          "excluded": 0,
+          "worst": 0.009327214600817202,
+          "worstStart": "2024-06-14",
+          "worstEnd": "2025-06-13",
+          "rate": 0.7681258549931601
+        }
+      }
+    },
+    "longOnly": {
+      "config": {
+        "capital": 50000,
+        "slip": 3,
+        "commission": 0,
+        "risk": 0.9,
+        "short": false,
+        "borrow": 5,
+        "delay": 1,
+        "symbols": [
+          "AAPL",
+          "AMD",
+          "INTC",
+          "MSFT",
+          "NVDA",
+          "TSLA"
+        ]
+      },
+      "stats": {
+        "pnl": 30507.510649417527,
+        "total": 0.6101502129883505,
+        "mdd": 0.06498487086938043,
+        "sharpe": 1.6789319895832984,
+        "trades": 340,
+        "win": 0.5411764705882353,
+        "payoff": 1.3720724823225379,
+        "pf": 1.6183419022265828,
+        "expectancy": 89.72797249828696,
+        "fees": 227.47000000000003,
+        "impact": 5938.656118117604,
+        "days": 1244,
+        "active": 340,
+        "start": "2021-10-01",
+        "end": "2026-09-30",
+        "halted": false,
+        "pauses": 0,
+        "probes": 0,
+        "cagr": 0.099950847733564
+      },
+      "rate14": 0.5449531163816879,
+      "pathSha256": "f32693fdbfa10e47a34b2703648692ce064fda35de7dc2e0f540f33670ad4a84",
+      "targets": {
+        "threshold": 0.1,
+        "calendar": {
+          "count": 4,
+          "met": 3,
+          "excluded": 0,
+          "rate": 0.75
+        },
+        "rolling": {
+          "count": 1462,
+          "met": 885,
+          "excluded": 0,
+          "worst": 0.03219388518953914,
+          "worstStart": "2024-06-13",
+          "worstEnd": "2025-06-12",
+          "rate": 0.6053351573187414
+        }
+      }
+    },
+    "omit_AAPL": {
+      "config": {
+        "capital": 50000,
+        "slip": 3,
+        "commission": 0,
+        "risk": 0.9,
+        "short": true,
+        "borrow": 5,
+        "delay": 1,
+        "symbols": [
+          "AMD",
+          "INTC",
+          "MSFT",
+          "NVDA",
+          "TSLA"
+        ]
+      },
+      "stats": {
+        "pnl": 40736.28133608235,
+        "total": 0.814725626721647,
+        "mdd": 0.08120081947851199,
+        "sharpe": 1.748200748803354,
+        "trades": 483,
+        "win": 0.5300207039337475,
+        "payoff": 1.3177481198405756,
+        "pf": 1.4860947959435566,
+        "expectancy": 84.34012698981859,
+        "fees": 1348.322180545817,
+        "impact": 9087.731902312386,
+        "days": 1244,
+        "active": 483,
+        "start": "2021-10-01",
+        "end": "2026-09-30",
+        "halted": false,
+        "pauses": 0,
+        "probes": 0,
+        "cagr": 0.12658040838157314
+      },
+      "rate14": 0.6111417539988968,
+      "pathSha256": "b8f4020911677c6a7261a4c2df4f5d16d0c8189bc8be7f36d73b760549e43b3e",
+      "targets": {
+        "threshold": 0.1,
+        "calendar": {
+          "count": 4,
+          "met": 4,
+          "excluded": 0,
+          "rate": 1.0
+        },
+        "rolling": {
+          "count": 1462,
+          "met": 1121,
+          "excluded": 0,
+          "worst": 0.03139815399946544,
+          "worstStart": "2024-06-10",
+          "worstEnd": "2025-06-09",
+          "rate": 0.7667578659370725
+        }
+      }
+    },
+    "omit_AMD": {
+      "config": {
+        "capital": 50000,
+        "slip": 3,
+        "commission": 0,
+        "risk": 0.9,
+        "short": true,
+        "borrow": 5,
+        "delay": 1,
+        "symbols": [
+          "AAPL",
+          "INTC",
+          "MSFT",
+          "NVDA",
+          "TSLA"
+        ]
+      },
+      "stats": {
+        "pnl": 33365.6786245511,
+        "total": 0.667313572491022,
+        "mdd": 0.07673075775036287,
+        "sharpe": 1.5375754425773596,
+        "trades": 498,
+        "win": 0.5281124497991968,
+        "payoff": 1.270673910405277,
+        "pf": 1.4220733550493103,
+        "expectancy": 66.99935466777289,
+        "fees": 1336.7513956388143,
+        "impact": 9022.44162513936,
+        "days": 1244,
+        "active": 498,
+        "start": "2021-10-01",
+        "end": "2026-09-30",
+        "halted": false,
+        "pauses": 0,
+        "probes": 0,
+        "cagr": 0.10765230883672916
+      },
+      "rate14": 0.5896304467733039,
+      "pathSha256": "2c08d32ea854c296235c99d85d4d695bc59b83e7ec76df3ec29206b0740dedc5",
+      "targets": {
+        "threshold": 0.1,
+        "calendar": {
+          "count": 4,
+          "met": 3,
+          "excluded": 0,
+          "rate": 0.75
+        },
+        "rolling": {
+          "count": 1462,
+          "met": 1061,
+          "excluded": 0,
+          "worst": 0.012628350810873323,
+          "worstStart": "2024-06-14",
+          "worstEnd": "2025-06-13",
+          "rate": 0.725718194254446
+        }
+      }
+    },
+    "omit_INTC": {
+      "config": {
+        "capital": 50000,
+        "slip": 3,
+        "commission": 0,
+        "risk": 0.9,
+        "short": true,
+        "borrow": 5,
+        "delay": 1,
+        "symbols": [
+          "AAPL",
+          "AMD",
+          "MSFT",
+          "NVDA",
+          "TSLA"
+        ]
+      },
+      "stats": {
+        "pnl": 27528.69969133062,
+        "total": 0.5505739938266123,
+        "mdd": 0.09260449989383335,
+        "sharpe": 1.380278463312523,
+        "trades": 486,
+        "win": 0.5102880658436214,
+        "payoff": 1.3254686449297368,
+        "pf": 1.381160604800734,
+        "expectancy": 56.643415002738315,
+        "fees": 1095.0203165148996,
+        "impact": 7954.878876191704,
+        "days": 1244,
+        "active": 486,
+        "start": "2021-10-01",
+        "end": "2026-09-30",
+        "halted": false,
+        "pauses": 0,
+        "probes": 0,
+        "cagr": 0.09168790609594546
+      },
+      "rate14": 0.5543298400441258,
+      "pathSha256": "a014e0ed87b594ae7d2e71c4b904d2d5a295c60fb0c574d4e080c201d1b3602a",
+      "targets": {
+        "threshold": 0.1,
+        "calendar": {
+          "count": 4,
+          "met": 1,
+          "excluded": 0,
+          "rate": 0.25
+        },
+        "rolling": {
+          "count": 1462,
+          "met": 595,
+          "excluded": 0,
+          "worst": -0.07555693356892679,
+          "worstStart": "2024-06-14",
+          "worstEnd": "2025-06-13",
+          "rate": 0.4069767441860465
+        }
+      }
+    },
+    "omit_MSFT": {
+      "config": {
+        "capital": 50000,
+        "slip": 3,
+        "commission": 0,
+        "risk": 0.9,
+        "short": true,
+        "borrow": 5,
+        "delay": 1,
+        "symbols": [
+          "AAPL",
+          "AMD",
+          "INTC",
+          "NVDA",
+          "TSLA"
+        ]
+      },
+      "stats": {
+        "pnl": 31256.022389113205,
+        "total": 0.625120447782264,
+        "mdd": 0.08392617687445636,
+        "sharpe": 1.39965171174892,
+        "trades": 494,
+        "win": 0.5161943319838057,
+        "payoff": 1.2802188988421541,
+        "pf": 1.3659239297269847,
+        "expectancy": 63.27130038282049,
+        "fees": 1273.772155671926,
+        "impact": 8729.720181726774,
+        "days": 1244,
+        "active": 494,
+        "start": "2021-10-01",
+        "end": "2026-09-30",
+        "halted": false,
+        "pauses": 0,
+        "probes": 0,
+        "cagr": 0.10198862325170466
+      },
+      "rate14": 0.6017650303364589,
+      "pathSha256": "8b95a8b3080d22581861112ccd150170453309c133038f482dfb198722e8ed2c",
+      "targets": {
+        "threshold": 0.1,
+        "calendar": {
+          "count": 4,
+          "met": 3,
+          "excluded": 0,
+          "rate": 0.75
+        },
+        "rolling": {
+          "count": 1462,
+          "met": 933,
+          "excluded": 0,
+          "worst": -0.006829339081166563,
+          "worstStart": "2024-09-07",
+          "worstEnd": "2025-09-06",
+          "rate": 0.6381668946648427
+        }
+      }
+    },
+    "omit_NVDA": {
+      "config": {
+        "capital": 50000,
+        "slip": 3,
+        "commission": 0,
+        "risk": 0.9,
+        "short": true,
+        "borrow": 5,
+        "delay": 1,
+        "symbols": [
+          "AAPL",
+          "AMD",
+          "INTC",
+          "MSFT",
+          "TSLA"
+        ]
+      },
+      "stats": {
+        "pnl": 29860.550965783856,
+        "total": 0.5972110193156772,
+        "mdd": 0.08420275720895687,
+        "sharpe": 1.396573319754961,
+        "trades": 502,
+        "win": 0.5179282868525896,
+        "payoff": 1.2712864643889887,
+        "pf": 1.3658449617402357,
+        "expectancy": 59.483169254549395,
+        "fees": 1298.860324622015,
+        "impact": 8932.016011035259,
+        "days": 1244,
+        "active": 502,
+        "start": "2021-10-01",
+        "end": "2026-09-30",
+        "halted": false,
+        "pauses": 0,
+        "probes": 0,
+        "cagr": 0.09817729297645617
+      },
+      "rate14": 0.5879757308328737,
+      "pathSha256": "4bb3ed1ef4dca9df083c07fa3e2ca44694d46283f9209fa03e603850bd319595",
+      "targets": {
+        "threshold": 0.1,
+        "calendar": {
+          "count": 4,
+          "met": 2,
+          "excluded": 0,
+          "rate": 0.5
+        },
+        "rolling": {
+          "count": 1462,
+          "met": 906,
+          "excluded": 0,
+          "worst": -0.017677620346624567,
+          "worstStart": "2024-06-14",
+          "worstEnd": "2025-06-13",
+          "rate": 0.6196990424076607
+        }
+      }
+    },
+    "omit_TSLA": {
+      "config": {
+        "capital": 50000,
+        "slip": 3,
+        "commission": 0,
+        "risk": 0.9,
+        "short": true,
+        "borrow": 5,
+        "delay": 1,
+        "symbols": [
+          "AAPL",
+          "AMD",
+          "INTC",
+          "MSFT",
+          "NVDA"
+        ]
+      },
+      "stats": {
+        "pnl": 30966.729688778898,
+        "total": 0.6193345937755779,
+        "mdd": 0.06716092983512156,
+        "sharpe": 1.4520462282087014,
+        "trades": 495,
+        "win": 0.5212121212121212,
+        "payoff": 1.275647456534199,
+        "pf": 1.3886795096448243,
+        "expectancy": 62.55904987632083,
+        "fees": 1320.5424017282553,
+        "impact": 9044.684710606793,
+        "days": 1244,
+        "active": 495,
+        "start": "2021-10-01",
+        "end": "2026-09-30",
+        "halted": false,
+        "pauses": 0,
+        "probes": 0,
+        "cagr": 0.10120282983459727
+      },
+      "rate14": 0.5592939878654164,
+      "pathSha256": "090746e7179a6b3041fda3aaeb5dd3bd60da8648318279de912ba83b51061338",
+      "targets": {
+        "threshold": 0.1,
+        "calendar": {
+          "count": 4,
+          "met": 2,
+          "excluded": 0,
+          "rate": 0.5
+        },
+        "rolling": {
+          "count": 1462,
+          "met": 888,
+          "excluded": 0,
+          "worst": 0.003125050558871356,
+          "worstStart": "2025-06-21",
+          "worstEnd": "2026-06-20",
+          "rate": 0.6073871409028728
+        }
+      }
+    }
+  }
+}
